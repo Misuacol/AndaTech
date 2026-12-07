@@ -7,4 +7,12 @@
     <color name="teal_700">#FF018786</color>
     <color name="black">#FF000000</color>
     <color name="white">#FFFFFFFF</color>
+        <color name="fondo_app">#F2F5FC</color>
+        <color name="fondo_tarjeta">#FFFFFF</color>
+        <color name="texto_principal">#071134</color>
+        <color name="texto_secundario">#64748B</color>
+        <color name="color_azul">#1F4FBF</color>
+        <color name="texto_boton">#FFFFFF</color>
+        <color name="borde_google">#8A94A8</color>
+        <color name="texto_enlace">#1F4FBF</color>
 </resources>
