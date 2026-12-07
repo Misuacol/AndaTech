@@ -1,0 +1,11 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <color name="fondo_app">#071134</color>
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="texto_principal">#FFFFFF</color>
+    <color name="texto_secundario">#C5D3EA</color>
+    <color name="color_azul">#1F4FBF</color>
+    <color name="texto_boton">#FFFFFF</color>
+    <color name="borde_google">#8A94A8</color>
+    <color name="texto_enlace">#1F4FBF</color>
+</resources>

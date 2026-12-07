@@ -1,17 +1,26 @@
 <resources xmlns:tools="http://schemas.android.com/tools">
-    <!-- Base application theme. -->
-    <!-- se cambia en vez de DarkActionBar a NoActionBar, para eviatr que aparezcan dos barras-->
-    <style name="Theme.AndaTech" parent="Theme.MaterialComponents.DayNight.NoActionBar">
-        <!-- Primary brand color. -->
-        <item name="colorPrimary">@color/purple_500</item>
-        <item name="colorPrimaryVariant">@color/purple_700</item>
-        <item name="colorOnPrimary">@color/white</item>
-        <!-- Secondary brand color. -->
-        <item name="colorSecondary">@color/teal_200</item>
-        <item name="colorSecondaryVariant">@color/teal_700</item>
-        <item name="colorOnSecondary">@color/black</item>
-        <!-- Status bar color. -->
-        <!-- <item name="android:statusBarColor">?attr/colorPrimaryVariant</item>-->
-        <!-- Customize your theme here. -->
+
+    <style name="Theme.AndaTech"
+        parent="Theme.MaterialComponents.DayNight.NoActionBar">
+
+        <!-- Colores principales -->
+        <item name="colorPrimary">#1F4FBF</item>
+        <item name="colorPrimaryVariant">#071134</item>
+        <item name="colorOnPrimary">#FFFFFF</item>
+
+        <!-- Colores secundarios -->
+        <item name="colorSecondary">#1F4FBF</item>
+        <item name="colorSecondaryVariant">#071134</item>
+        <item name="colorOnSecondary">#FFFFFF</item>
+
+        <!-- Fondo y barras -->
+        <item name="android:windowBackground">#F2F5FC</item>
+        <item name="android:statusBarColor">#F2F5FC</item>
+        <item name="android:navigationBarColor">#F2F5FC</item>
+
+        <!-- Iconos oscuros en la barra de estado -->
+        <item name="android:windowLightStatusBar">true</item>
+
     </style>
+
 </resources>
