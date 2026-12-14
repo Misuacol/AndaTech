@@ -22,7 +22,6 @@ import androidx.viewpager2.widget.ViewPager2;
 
 import com.example.andatech.datos.Repositorio;
 import com.example.andatech.modelo.Andador;
-import com.example.andatech.modelo.Contacto;
 import com.example.andatech.mqtt.MqttGestor;
 import com.example.andatech.ui.andador.AndadorViewModel;
 import com.example.andatech.ui.andador.AvisosFragment;
@@ -40,7 +39,6 @@ import com.google.android.material.appbar.MaterialToolbar;
 import com.google.android.material.badge.BadgeDrawable;
 import com.google.android.material.button.MaterialButton;
 import com.google.android.material.dialog.MaterialAlertDialogBuilder;
-import com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton;
 import com.google.android.material.tabs.TabLayout;
 import com.google.android.material.tabs.TabLayoutMediator;
 import com.google.android.material.textfield.TextInputEditText;
@@ -68,7 +66,6 @@ public class AndadorDetalleActivity extends BaseActivity {
     private Andador andador;
     private TabLayout pestanas;
     private ViewPager2 paginas;
-    private ExtendedFloatingActionButton fab;
     private ListenerRegistration escuchaNoLeidos;
 
     @Override
@@ -99,19 +96,8 @@ public class AndadorDetalleActivity extends BaseActivity {
             paginas.setCurrentItem(inicial, false);
         }
 
-        fab = findViewById(R.id.fabLlamar);
-        fab.setOnClickListener(v -> llamarContacto());
-        // El FAB se encoge al cambiar de pestaña para no tapar el contenido
-        paginas.registerOnPageChangeCallback(new ViewPager2.OnPageChangeCallback() {
-            @Override
-            public void onPageSelected(int position) {
-                if (position == PESTANA_RESUMEN) fab.extend(); else fab.shrink();
-            }
-        });
-
         findViewById(R.id.btnEditarAndador).setOnClickListener(v -> editar());
         findViewById(R.id.btnEliminarAndador).setOnClickListener(v -> eliminar());
-        findViewById(R.id.btnQrAndador).setOnClickListener(v -> mostrarQr());
 
         vm.andador().observe(this, this::pintar);
         vm.eliminado().observe(this, eliminado -> {
@@ -164,12 +150,15 @@ public class AndadorDetalleActivity extends BaseActivity {
 
         ((TextView) findViewById(R.id.nombrePersonaAndador)).setText(a.nombreVisible());
         ((TextView) findViewById(R.id.datosPersonaAndador)).setText(datosPersona(a));
-        ((TextView) findViewById(R.id.nombreAndadorDetalle)).setText(a.modelo.isEmpty() ? a.nombre : a.nombre + " · " + a.modelo);
+        // Junto a la figura va la persona que usa el andador (el nombre del andador ya sale arriba)
+        TextView usuario = findViewById(R.id.nombreAndadorDetalle);
+        usuario.setText(a.persona.nombre);
+        usuario.setVisibility(a.persona.nombre.isEmpty() ? View.GONE : View.VISIBLE);
 
         TextView conexion = findViewById(R.id.pastillaConexion);
         conexion.setText(a.estado.enLinea() ? getString(R.string.en_linea)
                 : a.estado.ultimaConexion == null ? getString(R.string.sin_conexion_corto)
-                : getString(R.string.visto_hace, Formato.relativo(a.estado.ultimaConexion)));
+                  : getString(R.string.visto_hace, Formato.relativo(a.estado.ultimaConexion)));
         conexion.setCompoundDrawablesRelativeWithIntrinsicBounds(
                 a.estado.enLinea() ? R.drawable.fondo_punto_ok : R.drawable.fondo_punto_gris, 0, 0, 0);
         TextView bateria = findViewById(R.id.pastillaBateria);
@@ -182,10 +171,6 @@ public class AndadorDetalleActivity extends BaseActivity {
         boolean soyPropietario = Repositorio.uid().equals(a.propietario);
         MaterialButton eliminar = findViewById(R.id.btnEliminarAndador);
         eliminar.setText(soyPropietario || a.propietario.isEmpty() ? R.string.eliminar : R.string.desvincular);
-
-        Contacto c = a.persona.contactoPrincipal();
-        fab.setVisibility(c != null && !c.telefono.isEmpty() ? View.VISIBLE : View.GONE);
-        if (c != null) fab.setText(getString(R.string.llamar_a, Texto.primerNombre(c.nombre.isEmpty() ? c.telefono : c.nombre)));
     }
 
     private String datosPersona(Andador a) {
@@ -306,11 +291,6 @@ public class AndadorDetalleActivity extends BaseActivity {
                 })
                 .setNegativeButton(R.string.cerrar, null)
                 .show();
-    }
-
-    private void llamarContacto() {
-        Contacto c = andador == null ? null : andador.persona.contactoPrincipal();
-        if (c != null && !c.telefono.isEmpty()) Intenciones.llamar(this, c.telefono);
     }
 
     /** Las pestañas piden a esta actividad que cambie de página (p. ej. "ver avisos"). */

@@ -143,9 +143,6 @@ public class MainActivity extends BaseActivity {
         tarjetaSinAndadores = findViewById(R.id.tarjetaSinAndadores);
         ((TextView) findViewById(R.id.textoFechaHoy)).setText(Formato.diaSemana(new Date()));
         textoSaludo.setText(getString(Formato.saludo()));
-        prepararResumen(R.id.resumenAndadores, R.drawable.ic_andar, R.string.resumen_andadores);
-        prepararResumen(R.id.resumenCaidas, R.drawable.ic_caida, R.string.resumen_caidas_hoy);
-        prepararResumen(R.id.resumenFueraZona, R.drawable.ic_zona, R.string.resumen_fuera_zona);
 
         // Historias de andadores (RecyclerView horizontal con fotos)
         RecyclerView historias = findViewById(R.id.listaHistorias);
@@ -205,16 +202,6 @@ public class MainActivity extends BaseActivity {
         }
     }
 
-    private void prepararResumen(int idInclude, int icono, int etiqueta) {
-        View v = findViewById(idInclude);
-        ((ImageView) v.findViewById(R.id.iconoResumen)).setImageResource(icono);
-        ((TextView) v.findViewById(R.id.etiquetaResumen)).setText(etiqueta);
-    }
-
-    private void ponerResumen(int idInclude, String valor) {
-        ((TextView) findViewById(idInclude).findViewById(R.id.valorResumen)).setText(valor);
-    }
-
     // ------------------------------------------------------------------ menú lateral
 
     private void configurarMenuLateral(FirebaseUser usuario) {
@@ -234,10 +221,13 @@ public class MainActivity extends BaseActivity {
         MaterialSwitch interruptor = cabecera.findViewById(R.id.switchModoNoche);
         ImageView iconoModo = cabecera.findViewById(R.id.iconoModo);
         boolean noche = Tema.esNoche(this);
+        interruptor.setSaveEnabled(false);
         interruptor.setChecked(noche);
         iconoModo.setImageResource(noche ? R.drawable.ic_modo_noche : R.drawable.ic_modo_dia);
         interruptor.setOnCheckedChangeListener((b, activado) -> {
-            if (activado != Tema.esNoche(this)) Tema.cambiar(this, activado ? Tema.OSCURO : Tema.CLARO);
+            if (b.isPressed() && activado != Tema.esNoche(this)) {
+                Tema.cambiar(this, activado ? Tema.OSCURO : Tema.CLARO);
+            }
         });
         nav.setNavigationItemSelectedListener(this::alElegirMenu);
     }
@@ -425,16 +415,6 @@ public class MainActivity extends BaseActivity {
         textoResultados.setText(textoBusqueda.isEmpty() ? String.valueOf(andadores.size())
                 : getString(R.string.resultados_busqueda, visibles.size(), andadores.size()));
         if (!textoBusqueda.isEmpty() && visibles.isEmpty()) textoResultados.setText(R.string.sin_resultados);
-        String hoy = Formato.claveDia(new Date());
-        // El tiempo andado se muestra en CADA andador (historias); aquí solo cifras de alerta
-        long caidasHoy = 0, fueraZona = 0;
-        for (Andador a : andadores) {
-            caidasHoy += a.caidasHoy(hoy);
-            if (MapaUtil.fueraDeZona(a)) fueraZona++;
-        }
-        ponerResumen(R.id.resumenAndadores, String.valueOf(andadores.size()));
-        ponerResumen(R.id.resumenCaidas, String.valueOf(caidasHoy));
-        ponerResumen(R.id.resumenFueraZona, String.valueOf(fueraZona));
         pintarMapa(visibles);
     }
 

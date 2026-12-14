@@ -168,17 +168,6 @@
                         android:text="@string/eliminar"
                         app:icon="@drawable/ic_eliminar" />
 
-                    <com.google.android.material.button.MaterialButton
-                        android:id="@+id/btnQrAndador"
-                        style="@style/AndaTech.Boton.Banner"
-                        android:layout_width="wrap_content"
-                        android:layout_height="wrap_content"
-                        android:layout_marginStart="8dp"
-                        android:contentDescription="@string/compartir_qr"
-                        android:paddingStart="12dp"
-                        android:paddingEnd="12dp"
-                        app:icon="@drawable/ic_qr"
-                        app:iconPadding="0dp" />
                 </LinearLayout>
             </LinearLayout>
 
@@ -218,15 +207,4 @@
         android:layout_height="match_parent"
         app:layout_behavior="@string/appbar_scrolling_view_behavior" />
 
-    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
-        android:id="@+id/fabLlamar"
-        android:layout_width="wrap_content"
-        android:layout_height="wrap_content"
-        android:layout_gravity="bottom|end"
-        android:layout_margin="16dp"
-        android:text="@string/llamar"
-        android:textColor="@color/blanco"
-        app:backgroundTint="@color/estado_alerta"
-        app:icon="@drawable/ic_contacto_emergencia"
-        app:iconTint="@color/blanco" />
 </androidx.coordinatorlayout.widget.CoordinatorLayout>

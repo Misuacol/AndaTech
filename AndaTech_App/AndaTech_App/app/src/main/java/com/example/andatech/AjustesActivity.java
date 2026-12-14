@@ -33,6 +33,8 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
     private SensorManager sensores;
     private Sensor luz;
     private MaterialSwitch vigilancia;
+    private boolean ignorandoCambios = true;
+    private float luxActual = -1f;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -44,6 +46,12 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
         luz = sensores == null ? null : sensores.getDefaultSensor(Sensor.TYPE_LIGHT);
 
         // ---- Tema
+        ignorandoCambios = true;
+        int[] idsTema = {R.id.temaAuto, R.id.temaClaro, R.id.temaOscuro, R.id.temaSistema};
+        for (int idRadio : idsTema) {
+            findViewById(idRadio).setSaveEnabled(false);
+        }
+
         RadioGroup grupo = findViewById(R.id.grupoTema);
         switch (Tema.modo(this)) {
             case Tema.AUTO: grupo.check(R.id.temaAuto); break;
@@ -52,10 +60,25 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
             default: grupo.check(R.id.temaSistema);
         }
         findViewById(R.id.temaAuto).setEnabled(luz != null);
+
         grupo.setOnCheckedChangeListener((g, id) -> {
-            String modo = id == R.id.temaAuto ? Tema.AUTO : id == R.id.temaClaro ? Tema.CLARO
-                    : id == R.id.temaOscuro ? Tema.OSCURO : Tema.SISTEMA;
-            if (!modo.equals(Tema.modo(this))) Tema.cambiar(this, modo);
+            if (ignorandoCambios || id == View.NO_ID) return;
+            String modo = id == R.id.temaAuto ? Tema.AUTO
+                    : id == R.id.temaClaro ? Tema.CLARO
+                      : id == R.id.temaOscuro ? Tema.OSCURO
+                        : Tema.SISTEMA;
+            if (!modo.equals(Tema.modo(this))) {
+                g.post(() -> {
+                    Tema.cambiar(this, modo);
+                    if (sensorLuzTema != null) {
+                        boolean esAuto = Tema.AUTO.equals(modo);
+                        sensorLuzTema.actualizarEstado(esAuto);
+                        if (esAuto && luxActual >= 0) {
+                            sensorLuzTema.procesarLux(luxActual);
+                        }
+                    }
+                });
+            }
         });
 
         // ---- Vigilancia en segundo plano (servicio en primer plano)
@@ -80,6 +103,12 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
     }
 
     @Override
+    protected void onPostResume() {
+        super.onPostResume();
+        ignorandoCambios = false;
+    }
+
+    @Override
     protected void onPause() {
         if (luz != null) sensores.unregisterListener(this);
         super.onPause();
@@ -87,7 +116,11 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        pintarLux(event.values[0]);
+        luxActual = event.values[0];
+        pintarLux(luxActual);
+        if (sensorLuzTema != null) {
+            sensorLuzTema.procesarLux(luxActual);
+        }
     }
 
     @Override
@@ -103,7 +136,7 @@ public class AjustesActivity extends BaseActivity implements SensorEventListener
             t.setText(R.string.leyendo_sensor);
             return;
         }
-        int modo = lux < SensorLuzTema.LUX_NOCHE ? R.string.seria_noche : lux > SensorLuzTema.LUX_DIA ? R.string.seria_dia : R.string.zona_histeresis;
+        int modo = lux <= SensorLuzTema.LUX_NOCHE ? R.string.seria_noche : lux >= SensorLuzTema.LUX_DIA ? R.string.seria_dia : R.string.zona_histeresis;
         t.setText(String.format(Locale.getDefault(), "%s · %s", getString(R.string.luz_ambiente_x, Math.round(lux)), getString(modo)));
     }
 

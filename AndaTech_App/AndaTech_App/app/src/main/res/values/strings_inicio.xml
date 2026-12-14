@@ -19,8 +19,8 @@
     <string name="sin_conexion_corto">Sin conexión</string>
     <string name="conectado">conectado</string>
     <string name="desconectado">desconectado</string>
-    <string name="ultimos_avisos">Últimos avisos</string>
-    <string name="sin_avisos_recientes">No hay avisos recientes. ¡Todo tranquilo!</string>
+    <string name="ultimas_notificaciones">Últimas notificaciones</string>
+    <string name="sin_notificaciones_recientes">No hay notificaciones recientes. ¡Todo tranquilo!</string>
     <string name="mqtt_conectando">Conectando con el broker…</string>
     <string name="mqtt_error">No se puede conectar con el broker</string>
     <string name="mqtt_esperando">Esperando mensajes de la Raspberry Pi…</string>

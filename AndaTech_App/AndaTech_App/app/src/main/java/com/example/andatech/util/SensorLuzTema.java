@@ -22,8 +22,8 @@ import androidx.lifecycle.LifecycleOwner;
  */
 public class SensorLuzTema implements SensorEventListener, DefaultLifecycleObserver {
     private static final String TAG = "SensorLuzTema";
-    public static final float LUX_NOCHE = 12f;
-    public static final float LUX_DIA = 60f;
+    public static final float LUX_NOCHE = 40f;
+    public static final float LUX_DIA = 100f;
     private static final long CONFIRMACION_MS = 3000;
 
     private final Context contexto;
@@ -32,6 +32,8 @@ public class SensorLuzTema implements SensorEventListener, DefaultLifecycleObser
     private long desde = 0;
     private Boolean candidato = null;
     private float ultimoLux = -1;
+    private boolean registrado = false;
+    private boolean primeraLecturaInmediata = false;
 
     public SensorLuzTema(Context c) {
         contexto = c.getApplicationContext();
@@ -47,46 +49,84 @@ public class SensorLuzTema implements SensorEventListener, DefaultLifecycleObser
         return ultimoLux;
     }
 
+    /** Activa o desactiva la escucha según el modo actual. */
+    public void actualizarEstado(boolean inmediato) {
+        if (gestor == null || sensor == null) return;
+        if (Tema.AUTO.equals(Tema.modo(contexto))) {
+            primeraLecturaInmediata = inmediato;
+            candidato = null;
+            if (!registrado) {
+                gestor.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL);
+                registrado = true;
+                Log.d(TAG, "Sensor de luz registrado");
+            }
+        } else if (registrado) {
+            gestor.unregisterListener(this);
+            registrado = false;
+        }
+    }
+
     @Override
     public void onResume(@NonNull LifecycleOwner owner) {
-        if (sensor != null && Tema.AUTO.equals(Tema.modo(contexto))) {
-            gestor.registerListener(this, sensor, SensorManager.SENSOR_DELAY_NORMAL);
-            Log.d(TAG, "Sensor de luz registrado");
-        }
+        actualizarEstado(true);
     }
 
     @Override
     public void onPause(@NonNull LifecycleOwner owner) {
-        if (gestor != null) gestor.unregisterListener(this);
+        if (gestor != null && registrado) {
+            gestor.unregisterListener(this);
+            registrado = false;
+        }
     }
 
     @Override
     public void onSensorChanged(SensorEvent event) {
-        float lux = event.values[0];
+        procesarLux(event.values[0]);
+    }
+
+    /** Evalúa una lectura de lux y cambia el tema si corresponde. */
+    public void procesarLux(float lux) {
         ultimoLux = lux;
+        if (!Tema.AUTO.equals(Tema.modo(contexto))) return;
+
         Boolean quiereNoche = null;
         if (lux <= LUX_NOCHE) quiereNoche = true;
         else if (lux >= LUX_DIA) quiereNoche = false;
+
         if (quiereNoche == null) {           // zona intermedia: se mantiene el modo actual
             candidato = null;
+            primeraLecturaInmediata = false;
             return;
         }
-        boolean noche = Tema.esNoche(contexto);
-        if (quiereNoche == noche) {
+
+        int destino = quiereNoche ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO;
+        if (AppCompatDelegate.getDefaultNightMode() == destino && quiereNoche == Tema.esNoche(contexto)) {
             candidato = null;
+            primeraLecturaInmediata = false;
             return;
         }
+
+        if (primeraLecturaInmediata) {
+            primeraLecturaInmediata = false;
+            aplicarCambioLuz(lux, quiereNoche);
+            return;
+        }
+
         long ahora = SystemClock.elapsedRealtime();
         if (candidato == null || candidato != quiereNoche) {
             candidato = quiereNoche;
             desde = ahora;
         } else if (ahora - desde >= CONFIRMACION_MS) {
-            Log.d(TAG, "Luz " + lux + " lx -> modo " + (quiereNoche ? "noche" : "día"));
-            Ajustes.guardar(contexto, Ajustes.TEMA_AUTO_ULTIMO_NOCHE, quiereNoche);
-            candidato = null;
-            AppCompatDelegate.setDefaultNightMode(quiereNoche
-                    ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
+            aplicarCambioLuz(lux, quiereNoche);
         }
+    }
+
+    private void aplicarCambioLuz(float lux, boolean quiereNoche) {
+        Log.d(TAG, "Luz " + lux + " lx -> modo " + (quiereNoche ? "noche" : "día"));
+        Ajustes.guardar(contexto, Ajustes.TEMA_AUTO_ULTIMO_NOCHE, quiereNoche);
+        candidato = null;
+        AppCompatDelegate.setDefaultNightMode(quiereNoche
+                ? AppCompatDelegate.MODE_NIGHT_YES : AppCompatDelegate.MODE_NIGHT_NO);
     }
 
     @Override

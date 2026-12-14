@@ -53,7 +53,7 @@
                 android:layout_height="wrap_content"
                 android:orientation="vertical">
 
-                <!-- Cabecera con saludo y resumen del día -->
+                <!-- Cabecera con saludo y estado general -->
                 <LinearLayout
                     android:layout_width="match_parent"
                     android:layout_height="wrap_content"
@@ -91,37 +91,6 @@
                         android:layout_marginTop="2dp"
                         android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
                         android:textColor="@color/blanco_roto" />
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:layout_marginTop="16dp"
-                        android:baselineAligned="false"
-                        android:orientation="horizontal">
-
-                        <include
-                            android:id="@+id/resumenAndadores"
-                            layout="@layout/vista_resumen"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_weight="1" />
-
-                        <include
-                            android:id="@+id/resumenCaidas"
-                            layout="@layout/vista_resumen"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:layout_weight="1" />
-
-                        <include
-                            android:id="@+id/resumenFueraZona"
-                            layout="@layout/vista_resumen"
-                            android:layout_width="0dp"
-                            android:layout_height="wrap_content"
-                            android:layout_marginStart="10dp"
-                            android:layout_weight="1" />
-                    </LinearLayout>
                 </LinearLayout>
 
                 <!-- Buscador por nombre de la persona -->
@@ -351,7 +320,7 @@
                         android:layout_height="wrap_content"
                         android:layout_weight="1"
                         android:accessibilityHeading="true"
-                        android:text="@string/ultimos_avisos"
+                        android:text="@string/ultimas_notificaciones"
                         android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
                         android:textColor="@color/texto_principal" />
 
@@ -381,7 +350,7 @@
                     android:drawablePadding="8dp"
                     android:gravity="center_vertical"
                     android:padding="12dp"
-                    android:text="@string/sin_avisos_recientes"
+                    android:text="@string/sin_notificaciones_recientes"
                     android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
                     android:textColor="@color/texto_secundario"
                     android:visibility="gone"

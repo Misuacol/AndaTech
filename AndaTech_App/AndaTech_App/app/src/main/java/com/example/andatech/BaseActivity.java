@@ -17,7 +17,6 @@ import androidx.appcompat.app.AppCompatActivity;
 import androidx.appcompat.widget.Toolbar;
 
 import com.example.andatech.datos.ContadorNoLeidos;
-import com.example.andatech.datos.Repositorio;
 import com.example.andatech.util.Insets;
 import com.example.andatech.util.RedMonitor;
 import com.example.andatech.util.SensorLuzTema;
@@ -36,6 +35,7 @@ import com.google.firebase.firestore.FirebaseFirestoreException;
  */
 public abstract class BaseActivity extends AppCompatActivity {
     protected static final String CICLO = "CicloVida";
+    protected SensorLuzTema sensorLuzTema;
     private ContadorNoLeidos escuchaNoLeidos;
     private TextView contadorNotificaciones;
     private int noLeidos = 0;
@@ -46,7 +46,8 @@ public abstract class BaseActivity extends AppCompatActivity {
         EdgeToEdge.enable(this, SystemBarStyle.dark(Color.TRANSPARENT),
                 SystemBarStyle.auto(Color.TRANSPARENT, Color.TRANSPARENT));
         super.onCreate(savedInstanceState);
-        getLifecycle().addObserver(new SensorLuzTema(this));
+        sensorLuzTema = new SensorLuzTema(this);
+        getLifecycle().addObserver(sensorLuzTema);
         Log.d(CICLO, getClass().getSimpleName() + " → onCreate" + (savedInstanceState != null ? " (recreada)" : ""));
     }
 
