@@ -1,0 +1,225 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estilos de texto y componentes de AndaTech -->
+<resources>
+
+    <!-- ===== Tipografía ===== -->
+    <!-- Raíz de los estilos "AndaTech.*" que no indican padre (AAPT la busca por el punto del nombre) -->
+    <style name="AndaTech" />
+
+    <style name="TextAppearance.AndaTech.Display" parent="TextAppearance.Material3.HeadlineLarge">
+        <item name="fontFamily">@font/poppins_bold</item>
+        <item name="android:fontFamily">@font/poppins_bold</item>
+        <item name="android:textSize">28sp</item>
+        <item name="android:letterSpacing">-0.01</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Titular" parent="TextAppearance.Material3.HeadlineMedium">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">24sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Titulo" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">20sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Seccion" parent="TextAppearance.Material3.TitleMedium">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">17sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Subtitulo" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">15sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Boton" parent="TextAppearance.Material3.LabelLarge">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">15sp</item>
+        <item name="android:letterSpacing">0.01</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Valor" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">22sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Etiqueta" parent="TextAppearance.Material3.LabelMedium">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">12sp</item>
+        <item name="android:letterSpacing">0.04</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Cuerpo" parent="TextAppearance.Material3.BodyMedium">
+        <item name="android:textSize">14sp</item>
+        <item name="android:lineSpacingMultiplier">1.15</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Pequeno" parent="TextAppearance.Material3.BodySmall">
+        <item name="android:textSize">12sp</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Toolbar" parent="TextAppearance.Material3.TitleLarge">
+        <item name="fontFamily">@font/poppins_semibold</item>
+        <item name="android:fontFamily">@font/poppins_semibold</item>
+        <item name="android:textSize">19sp</item>
+        <item name="android:textColor">@color/sobre_barra_superior</item>
+    </style>
+    <style name="TextAppearance.AndaTech.Tab" parent="TextAppearance.Material3.TitleSmall">
+        <item name="fontFamily">@font/poppins_medium</item>
+        <item name="android:fontFamily">@font/poppins_medium</item>
+        <item name="android:textSize">13sp</item>
+        <item name="textAllCaps">false</item>
+        <item name="android:textAllCaps">false</item>
+    </style>
+
+    <!-- ===== Componentes ===== -->
+    <style name="AndaTech.Card" parent="Widget.Material3.CardView.Elevated">
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="cardElevation">2dp</item>
+    </style>
+    <style name="AndaTech.Card.Contorno" parent="Widget.Material3.CardView.Outlined">
+        <item name="cardBackgroundColor">@color/superficie</item>
+        <item name="cardCornerRadius">@dimen/radio_tarjeta</item>
+        <item name="strokeColor">@color/borde_suave</item>
+        <item name="strokeWidth">1dp</item>
+    </style>
+    <style name="AndaTech.Boton" parent="Widget.Material3.Button">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="strokeColor">@color/borde_suave</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Boton.Tonal" parent="Widget.Material3.Button.TonalButton">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">48dp</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Boton.Texto" parent="Widget.Material3.Button.TextButton">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Boton.Peligro" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">52dp</item>
+        <item name="strokeColor">@color/estado_alerta</item>
+        <item name="android:textColor">@color/estado_alerta</item>
+        <item name="iconTint">@color/estado_alerta</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Chip" parent="Widget.Material3.Chip.Assist">
+        <item name="chipCornerRadius">12dp</item>
+    </style>
+    <style name="AndaTech.Chip.Filtro" parent="Widget.Material3.Chip.Filter">
+        <item name="chipCornerRadius">12dp</item>
+    </style>
+    <style name="AndaTech.Campo" parent="Widget.Material3.TextInputLayout.OutlinedBox">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="AndaTech.Campo.Desplegable" parent="Widget.Material3.TextInputLayout.OutlinedBox.ExposedDropdownMenu">
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
+    </style>
+    <style name="AndaTech.Toolbar" parent="Widget.Material3.Toolbar">
+        <item name="android:background">@color/barra_superior</item>
+        <item name="titleTextAppearance">@style/TextAppearance.AndaTech.Toolbar</item>
+        <item name="subtitleTextColor">@color/azul_cielo</item>
+        <item name="android:theme">@style/ThemeOverlay.AndaTech.Toolbar</item>
+        <item name="popupTheme">@style/ThemeOverlay.AndaTech.Popup</item>
+    </style>
+    <style name="AndaTech.Tabs" parent="Widget.Material3.TabLayout">
+        <item name="android:background">@color/superficie</item>
+        <item name="tabIndicatorColor">@color/primario</item>
+        <item name="tabSelectedTextColor">@color/primario</item>
+        <item name="tabTextColor">@color/texto_secundario</item>
+        <item name="tabIconTint">@color/selector_tab</item>
+        <item name="tabTextAppearance">@style/TextAppearance.AndaTech.Tab</item>
+        <item name="tabIndicatorFullWidth">false</item>
+        <item name="tabIndicatorHeight">3dp</item>
+    </style>
+    <style name="AndaTech.BottomSheet" parent="Widget.Material3.BottomSheet.Modal">
+        <item name="backgroundTint">@color/superficie</item>
+    </style>
+
+    <!-- Textos frecuentes -->
+    <style name="AndaTech.TextoSeccion">
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Seccion</item>
+        <item name="android:textColor">@color/texto_principal</item>
+    </style>
+    <style name="AndaTech.TextoEtiqueta">
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Etiqueta</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+    <style name="AndaTech.TextoCuerpo">
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Cuerpo</item>
+        <item name="android:textColor">@color/texto_principal</item>
+    </style>
+    <style name="AndaTech.TextoSecundario">
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Cuerpo</item>
+        <item name="android:textColor">@color/texto_secundario</item>
+    </style>
+
+    <!-- Botón de contorno lila del Sprint 2 (se mantiene por compatibilidad) -->
+    <style name="AppButton" parent="Widget.MaterialComponents.Button">
+        <item name="android:background">@drawable/estilos_btn</item>
+        <item name="android:backgroundTint">@null</item>
+        <item name="android:textColor">#A78BFA</item>
+        <item name="android:textSize">16sp</item>
+        <item name="android:textStyle">bold</item>
+        <item name="android:textAllCaps">false</item>
+        <item name="android:minHeight">54dp</item>
+        <item name="android:paddingLeft">24dp</item>
+        <item name="android:paddingRight">24dp</item>
+    </style>
+
+    <!-- Botones sobre el banner oscuro (cabecera del andador) -->
+    <style name="AndaTech.Boton.Banner" parent="Widget.Material3.Button.OutlinedButton">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="strokeColor">@color/borde_banner</item>
+        <item name="android:textColor">@color/blanco</item>
+        <item name="iconTint">@color/blanco</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <style name="AndaTech.Boton.BannerLleno" parent="Widget.Material3.Button">
+        <item name="android:maxLines">2</item>
+        <item name="android:ellipsize">end</item>
+        <item name="cornerRadius">14dp</item>
+        <item name="android:minHeight">44dp</item>
+        <item name="backgroundTint">@color/azul_cielo</item>
+        <item name="android:textColor">@color/azul_noche</item>
+        <item name="iconTint">@color/azul_noche</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
+    </style>
+    <!-- Pastilla de información sobre el banner -->
+    <style name="AndaTech.Pastilla">
+        <item name="android:background">@drawable/fondo_pastilla</item>
+        <item name="android:paddingStart">10dp</item>
+        <item name="android:paddingEnd">10dp</item>
+        <item name="android:paddingTop">4dp</item>
+        <item name="android:paddingBottom">4dp</item>
+        <item name="android:drawablePadding">6dp</item>
+        <item name="android:gravity">center_vertical</item>
+        <item name="android:textAppearance">@style/TextAppearance.AndaTech.Etiqueta</item>
+        <item name="android:textColor">@color/blanco</item>
+    </style>
+</resources>

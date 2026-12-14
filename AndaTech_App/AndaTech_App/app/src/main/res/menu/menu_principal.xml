@@ -1,0 +1,21 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Iconos del banner superior: notificaciones (con contador), Acerca de y perfil -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto">
+    <item
+        android:id="@+id/menu_notificaciones"
+        android:icon="@drawable/ic_notificaciones"
+        android:title="@string/notificaciones"
+        app:actionLayout="@layout/accion_notificaciones"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/menu_acerca_de"
+        android:icon="@drawable/ic_info"
+        android:title="@string/acerca_de"
+        app:showAsAction="always" />
+    <item
+        android:id="@+id/menu_perfil"
+        android:icon="@drawable/ic_perfil"
+        android:title="@string/perfil"
+        app:showAsAction="always" />
+</menu>

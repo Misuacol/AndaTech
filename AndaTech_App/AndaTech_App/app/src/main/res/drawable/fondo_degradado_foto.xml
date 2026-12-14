@@ -1,0 +1,10 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Velo oscuro sobre la foto de la cabecera del detalle para que el texto se lea -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <gradient
+        android:angle="270"
+        android:centerColor="#40071134"
+        android:endColor="#E6071134"
+        android:startColor="#66071134"
+        android:type="linear" />
+</shape>

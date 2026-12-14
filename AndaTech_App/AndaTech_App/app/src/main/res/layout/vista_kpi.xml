@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Indicador (KPI) de estadísticas: icono, valor grande y descripción -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/AndaTech.Card"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/iconoKpi"
+            android:layout_width="34dp"
+            android:layout_height="34dp"
+            android:background="@drawable/fondo_circulo"
+            android:backgroundTint="@color/contenedor_primario"
+            android:importantForAccessibility="no"
+            android:padding="7dp"
+            app:tint="@color/primario" />
+
+        <TextView
+            android:id="@+id/valorKpi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:maxLines="1"
+            android:text="@string/guion"
+            android:textAppearance="@style/TextAppearance.AndaTech.Valor"
+            android:textColor="@color/texto_principal"
+            app:autoSizeMaxTextSize="22sp"
+            app:autoSizeMinTextSize="13sp"
+            app:autoSizeTextType="uniform" />
+
+        <TextView
+            android:id="@+id/etiquetaKpi"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+            android:textColor="@color/texto_secundario" />
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

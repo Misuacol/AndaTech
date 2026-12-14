@@ -1,0 +1,60 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta AndaTech · MODO OSCURO (noche). Mismos nombres que values/colors.xml. -->
+<resources>
+    <color name="barra_superior">#050C27</color>
+    <color name="sobre_barra_superior">#FFFFFF</color>
+
+    <color name="fondo_app">#071134</color>
+    <color name="superficie">#0F1B45</color>
+    <color name="superficie_alta">#16245A</color>
+    <color name="superficie_maxima">#1E2E6B</color>
+    <color name="borde_suave">#2A3A75</color>
+    <color name="texto_principal">#F5F7FF</color>
+    <color name="texto_secundario">#AAB6D3</color>
+    <color name="texto_terciario">#8291B5</color>
+
+    <color name="primario">#8DB8F5</color>
+    <color name="sobre_primario">#071134</color>
+    <color name="contenedor_primario">#1C2F6E</color>
+    <color name="sobre_contenedor_primario">#DCE6FF</color>
+    <color name="acento">#B9A3FF</color>
+    <color name="sobre_acento">#1D0F57</color>
+    <color name="contenedor_acento">#33246E</color>
+    <color name="sobre_contenedor_acento">#EBE4FF</color>
+    <color name="error">#FF8A80</color>
+
+    <color name="estado_ok">#4CD38A</color>
+    <color name="estado_aviso">#FF9A3D</color>
+    <color name="estado_alerta">#FF5C5C</color>
+    <color name="estado_desconectado">#7C88A6</color>
+
+    <color name="leve_fondo">#3A3110</color>
+    <color name="leve_texto">#FFE08A</color>
+    <color name="leve_acento">#FFCC33</color>
+    <color name="moderada_fondo">#3F2614</color>
+    <color name="moderada_texto">#FFB27A</color>
+    <color name="moderada_acento">#FF9A3D</color>
+    <color name="grave_fondo">#441619</color>
+    <color name="grave_texto">#FF9C9C</color>
+    <color name="grave_acento">#FF5C5C</color>
+    <color name="info_fondo">#142A5C</color>
+    <color name="info_texto">#B8D0FF</color>
+    <color name="info_acento">#7AB0EE</color>
+    <color name="ok_fondo">#12382A</color>
+    <color name="ok_texto">#9AF0BF</color>
+    <color name="ok_acento">#4CD38A</color>
+
+    <color name="grafico_barra">#7AB0EE</color>
+    <color name="grafico_rejilla">#22316A</color>
+    <color name="grafico_texto">#AAB6D3</color>
+
+    <color name="fondo_tarjeta">#0F1B45</color>
+    <color name="color_azul">#7AB0EE</color>
+    <color name="texto_boton">#071134</color>
+    <color name="borde_google">#8A94A8</color>
+    <color name="texto_enlace">#8DB8F5</color>
+    <color name="borde_banner">#33FFFFFF</color>
+    <color name="pastilla_banner">#1FFFFFFF</color>
+    <color name="zona_relleno">#3378A6FF</color>
+    <color name="zona_relleno_fuera">#40FF5C5C</color>
+</resources>

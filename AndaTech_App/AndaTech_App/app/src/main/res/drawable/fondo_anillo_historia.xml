@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Anillo de las "historias" de andadores (estilo Instagram). El color del anillo indica
+     el estado del andador y se cambia desde el adaptador con backgroundTint. -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="oval">
+    <solid android:color="@color/transparente" />
+    <stroke android:width="3dp" android:color="@color/blanco" />
+</shape>

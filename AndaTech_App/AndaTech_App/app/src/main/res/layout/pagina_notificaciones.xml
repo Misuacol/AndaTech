@@ -1,0 +1,234 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- TODAS LAS NOTIFICACIONES: leyenda de colores por gravedad, filtros configurables
+     (consulta de Firestore), lista agrupada por día y acciones -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizNotificaciones"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    tools:context=".NotificacionesActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/barra_superior"
+        app:elevation="0dp">
+
+        <include layout="@layout/barra_superior" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:orientation="vertical"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:background="@drawable/fondo_cabecera_redondeada"
+            android:orientation="vertical"
+            android:paddingStart="20dp"
+            android:paddingTop="4dp"
+            android:paddingEnd="12dp"
+            android:paddingBottom="16dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal">
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/notificaciones"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                        android:textColor="@color/blanco" />
+
+                    <TextView
+                        android:id="@+id/contadorTotal"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                        android:textColor="@color/azul_cielo" />
+                </LinearLayout>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMarcarTodas"
+                    style="@style/AndaTech.Boton.Banner"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/leidos"
+                    app:icon="@drawable/ic_marcar_leido" />
+            </LinearLayout>
+
+            <!-- Recuento por gravedad con sus colores -->
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="12dp"
+                android:orientation="horizontal">
+
+                <TextView
+                    android:id="@+id/cuentaLeves"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_weight="1"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/leve_fondo"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/leve_texto" />
+
+                <TextView
+                    android:id="@+id/cuentaModeradas"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/moderada_fondo"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/moderada_texto" />
+
+                <TextView
+                    android:id="@+id/cuentaGraves"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/grave_fondo"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/grave_texto" />
+
+                <TextView
+                    android:id="@+id/cuentaInfo"
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="6dp"
+                    android:layout_marginEnd="8dp"
+                    android:layout_weight="1"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/info_fondo"
+                    android:gravity="center"
+                    android:padding="8dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/info_texto" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:paddingStart="@dimen/margen_pantalla"
+                android:paddingTop="10dp"
+                android:paddingEnd="@dimen/margen_pantalla"
+                app:singleLine="true">
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipFiltros"
+                    style="@style/AndaTech.Chip"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtros"
+                    app:chipIcon="@drawable/ic_filtros"
+                    app:chipIconVisible="true" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRapidoNoLeidos"
+                    style="@style/AndaTech.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_no_leidos" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRapidoCaidas"
+                    style="@style/AndaTech.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/filtro_caidas" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRapidoGraves"
+                    style="@style/AndaTech.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/gravedad_grave" />
+
+                <com.google.android.material.chip.Chip
+                    android:id="@+id/chipRapidoSemana"
+                    style="@style/AndaTech.Chip.Filtro"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ultimos_7_dias" />
+            </com.google.android.material.chip.ChipGroup>
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/descripcionConsulta"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="6dp"
+            android:gravity="center_vertical"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="4dp"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:paddingBottom="4dp"
+            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+            android:textColor="@color/texto_secundario"
+            app:drawableStartCompat="@drawable/ic_buscar"
+            app:drawableTint="@color/texto_terciario" />
+
+        <FrameLayout
+            android:layout_width="match_parent"
+            android:layout_height="0dp"
+            android:layout_weight="1">
+
+            <androidx.recyclerview.widget.RecyclerView
+                android:id="@+id/listaNotificaciones"
+                android:layout_width="match_parent"
+                android:layout_height="match_parent"
+                android:clipToPadding="false"
+                android:paddingStart="@dimen/margen_pantalla"
+                android:paddingEnd="@dimen/margen_pantalla"
+                android:paddingBottom="32dp" />
+
+            <include
+                android:id="@+id/vacioNotificaciones"
+                layout="@layout/vista_vacia"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="40dp"
+                android:visibility="gone" />
+
+            <com.google.android.material.progressindicator.CircularProgressIndicator
+                android:id="@+id/cargandoNotificaciones"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:layout_gravity="center_horizontal"
+                android:layout_marginTop="48dp"
+                android:indeterminate="true" />
+        </FrameLayout>
+    </LinearLayout>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

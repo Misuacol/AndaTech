@@ -1,0 +1,104 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- "Historia" de un andador: foto circular con anillo de estado, persona y andador -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="@dimen/historia_ancho"
+    android:layout_height="wrap_content"
+    android:background="?attr/selectableItemBackground"
+    android:clickable="true"
+    android:focusable="true"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <FrameLayout
+        android:layout_width="76dp"
+        android:layout_height="76dp">
+
+        <View
+            android:id="@+id/anilloHistoria"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:background="@drawable/fondo_anillo_historia" />
+
+        <TextView
+            android:id="@+id/inicialesHistoria"
+            android:layout_width="@dimen/historia_foto"
+            android:layout_height="@dimen/historia_foto"
+            android:layout_gravity="center"
+            android:background="@drawable/fondo_circulo"
+            android:fontFamily="@font/poppins_semibold"
+            android:gravity="center"
+            android:importantForAccessibility="no"
+            android:maxLines="1"
+            android:padding="10dp"
+            android:textColor="@color/blanco"
+            app:autoSizeMaxTextSize="22sp"
+            app:autoSizeMinTextSize="11sp"
+            app:autoSizeTextType="uniform" />
+
+        <ImageView
+            android:id="@+id/fotoHistoria"
+            android:layout_width="@dimen/historia_foto"
+            android:layout_height="@dimen/historia_foto"
+            android:layout_gravity="center"
+            android:importantForAccessibility="no"
+            android:scaleType="centerCrop" />
+
+        <View
+            android:id="@+id/puntoEstado"
+            android:layout_width="16dp"
+            android:layout_height="16dp"
+            android:layout_gravity="bottom|end"
+            android:layout_margin="4dp"
+            android:background="@drawable/fondo_circulo" />
+    </FrameLayout>
+
+    <TextView
+        android:id="@+id/personaHistoria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="2"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+        android:textColor="@color/texto_principal"
+        android:textSize="13sp" />
+
+    <TextView
+        android:id="@+id/andadorHistoria"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:ellipsize="end"
+        android:gravity="center"
+        android:maxLines="1"
+        android:paddingStart="2dp"
+        android:paddingEnd="2dp"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/texto_secundario"
+        android:textSize="11sp" />
+
+    <!-- Tiempo andado hoy por ESTE andador -->
+    <TextView
+        android:id="@+id/tiempoHistoria"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:background="@drawable/fondo_redondeado"
+        android:backgroundTint="@color/contenedor_primario"
+        android:drawablePadding="3dp"
+        android:gravity="center"
+        android:paddingStart="7dp"
+        android:paddingTop="2dp"
+        android:paddingEnd="7dp"
+        android:paddingBottom="2dp"
+        android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+        android:textColor="@color/primario"
+        android:textSize="11sp"
+        app:drawableStartCompat="@drawable/ic_temporizador"
+        app:drawableTint="@color/primario" />
+</LinearLayout>

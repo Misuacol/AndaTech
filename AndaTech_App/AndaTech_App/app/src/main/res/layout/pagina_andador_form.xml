@@ -1,0 +1,636 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AÑADIR / EDITAR ANDADOR: lectura del QR del andador, foto de la persona (cámara o
+     galería), datos de la persona mayor, contactos de emergencia, ficha médica y andador -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizForm"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    tools:context=".AndadorFormActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/barra_superior"
+        app:elevation="0dp">
+
+        <include layout="@layout/barra_superior" />
+
+        <com.google.android.material.progressindicator.LinearProgressIndicator
+            android:id="@+id/progresoForm"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:indeterminate="true"
+            android:visibility="gone" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:id="@+id/scrollForm"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="32dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fondo_cabecera_redondeada"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="22dp">
+
+                <TextView
+                    android:id="@+id/tituloForm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/anadir_andador"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/subtituloForm"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/anadir_andador_texto"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/azul_cielo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/margen_pantalla">
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="@dimen/separacion_pequena"
+                    android:text="@string/campos_obligatorios_nota"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/texto_secundario" />
+
+                <!-- ===== Vincular con QR (solo al añadir) ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tarjetaQr"
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:gravity="center_vertical"
+                            android:orientation="horizontal">
+
+                            <ImageView
+                                android:layout_width="48dp"
+                                android:layout_height="48dp"
+                                android:background="@drawable/fondo_circulo"
+                                android:backgroundTint="@color/contenedor_primario"
+                                android:importantForAccessibility="no"
+                                android:padding="11dp"
+                                app:srcCompat="@drawable/ic_qr_scanner"
+                                app:tint="@color/primario" />
+
+                            <LinearLayout
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="12dp"
+                                android:layout_weight="1"
+                                android:orientation="vertical">
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/vincular_qr"
+                                    android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                                    android:textColor="@color/texto_principal" />
+
+                                <TextView
+                                    android:layout_width="wrap_content"
+                                    android:layout_height="wrap_content"
+                                    android:text="@string/vincular_qr_texto"
+                                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                                    android:textColor="@color/texto_secundario" />
+                            </LinearLayout>
+                        </LinearLayout>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnEscanearQr"
+                            style="@style/AndaTech.Boton"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/escanear_qr"
+                            app:icon="@drawable/ic_qr_scanner" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/campoIdAndador"
+                                style="@style/AndaTech.Campo"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1.4"
+                                android:hint="@string/id_andador_ob"
+                                app:startIconDrawable="@drawable/ic_qr_scanner">
+
+                                <!-- Solo lectura: se rellena al escanear el QR -->
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/idAndador"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:cursorVisible="false"
+                                    android:focusable="false"
+                                    android:inputType="none"
+                                    android:longClickable="false"
+                                    android:maxLines="1" />
+                            </com.google.android.material.textfield.TextInputLayout>
+
+                            <com.google.android.material.textfield.TextInputLayout
+                                android:id="@+id/campoCodigo"
+                                style="@style/AndaTech.Campo"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:hint="@string/codigo_ob">
+
+                                <com.google.android.material.textfield.TextInputEditText
+                                    android:id="@+id/codigoVinculacion"
+                                    android:layout_width="match_parent"
+                                    android:layout_height="wrap_content"
+                                    android:cursorVisible="false"
+                                    android:focusable="false"
+                                    android:inputType="none"
+                                    android:longClickable="false"
+                                    android:maxLines="1" />
+                            </com.google.android.material.textfield.TextInputLayout>
+                        </LinearLayout>
+
+                        <TextView
+                            android:id="@+id/estadoVinculo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/vincular_opcional"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Persona mayor ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tarjetaPersona"
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/persona_mayor"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_persona_mayor"
+                            app:drawableTint="@color/primario" />
+
+                        <FrameLayout
+                            android:layout_width="@dimen/avatar_grande"
+                            android:layout_height="@dimen/avatar_grande"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="12dp">
+
+                            <TextView
+                                android:id="@+id/inicialesForm"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:background="@drawable/fondo_hueco_foto"
+                                android:gravity="center"
+                                android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                                android:textColor="@color/blanco" />
+
+                            <ImageView
+                                android:id="@+id/fotoForm"
+                                android:layout_width="match_parent"
+                                android:layout_height="match_parent"
+                                android:contentDescription="@string/foto_persona" />
+
+                            <ImageView
+                                android:id="@+id/btnCambiarFoto"
+                                android:layout_width="36dp"
+                                android:layout_height="36dp"
+                                android:layout_gravity="bottom|end"
+                                android:background="@drawable/fondo_circulo"
+                                android:backgroundTint="@color/primario"
+                                android:contentDescription="@string/cambiar_foto"
+                                android:padding="8dp"
+                                app:srcCompat="@drawable/ic_anadir_foto"
+                                app:tint="@color/sobre_primario" />
+                        </FrameLayout>
+
+                        <LinearLayout
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_gravity="center_horizontal"
+                            android:layout_marginTop="6dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnCamaraForm"
+                                style="@style/AndaTech.Boton.Texto"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/camara"
+                                app:icon="@drawable/ic_camara" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnGaleriaForm"
+                                style="@style/AndaTech.Boton.Texto"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/galeria"
+                                app:icon="@drawable/ic_galeria" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnQuitarFoto"
+                                style="@style/AndaTech.Boton.Texto"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/quitar"
+                                app:icon="@drawable/ic_eliminar" />
+                        </LinearLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoNombrePersona"
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="@string/nombre_persona_ob"
+                            app:startIconDrawable="@drawable/ic_persona">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/nombrePersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textPersonName|textCapWords" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoEdad"
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/edad"
+                            app:startIconDrawable="@drawable/ic_calendario"
+                            app:suffixText="@string/anios">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/edadPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="number"
+                                android:maxLength="3" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="12dp"
+                            android:text="@string/sexo"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                            android:textColor="@color/texto_secundario" />
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipsSexo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:singleSelection="true">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipMujer"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/mujer"
+                                app:chipIcon="@drawable/ic_mujer"
+                                app:chipIconVisible="true" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipHombre"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/hombre"
+                                app:chipIcon="@drawable/ic_hombre"
+                                app:chipIconVisible="true" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/chipOtro"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/otro" />
+                        </com.google.android.material.chip.ChipGroup>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo.Desplegable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/nivel_dependencia"
+                            app:startIconDrawable="@drawable/ic_dependencia">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/dependenciaPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Contactos de emergencia ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/contactos_emergencia"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_contacto_emergencia"
+                            app:drawableTint="@color/grave_acento" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/contactos_texto"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario" />
+
+                        <LinearLayout
+                            android:id="@+id/contenedorContactos"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:orientation="vertical"
+                            android:animateLayoutChanges="true" />
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnAnadirContacto"
+                                style="@style/AndaTech.Boton.Tonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/anadir_contacto"
+                                app:icon="@drawable/ic_add" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnImportarContacto"
+                                style="@style/AndaTech.Boton.Contorno"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="8dp"
+                                android:layout_weight="1"
+                                android:text="@string/desde_agenda"
+                                app:icon="@drawable/ic_cuidadores" />
+                        </LinearLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Ficha médica ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tarjetaMedica"
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/ficha_medica"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_medico"
+                            app:drawableTint="@color/grave_acento" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo.Desplegable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/grupo_sanguineo"
+                            app:startIconDrawable="@drawable/ic_sangre">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/grupoSanguineo"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/alergias"
+                            app:helperText="@string/separadas_comas"
+                            app:startIconDrawable="@drawable/ic_alergia">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/alergiasPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/enfermedades"
+                            app:helperText="@string/separadas_comas"
+                            app:startIconDrawable="@drawable/ic_enfermedad">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/enfermedadesPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/medicacion"
+                            app:helperText="@string/separadas_comas"
+                            app:startIconDrawable="@drawable/ic_medicacion">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/medicacionPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/notas_medicas"
+                            app:startIconDrawable="@drawable/ic_nota">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/notasPersona"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences|textMultiLine"
+                                android:minLines="2" />
+                        </com.google.android.material.textfield.TextInputLayout>
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Andador ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tarjetaAndador"
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/datos_andador"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_andar"
+                            app:drawableTint="@color/primario" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoNombreAndador"
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/nombre_andador"
+                            app:helperText="@string/nombre_andador_ayuda">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/nombreAndador"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo.Desplegable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/modelo">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/modeloAndador"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/infoIdAndador"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario"
+                            android:textIsSelectable="true"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnGuardarForm"
+                    style="@style/AndaTech.Boton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="20dp"
+                    android:text="@string/guardar_andador"
+                    app:icon="@drawable/ic_ok" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

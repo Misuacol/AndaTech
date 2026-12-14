@@ -1,0 +1,42 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="todo_en_orden">Todo en orden</string>
+    <string name="hay_alertas">Revisa los avisos</string>
+    <string name="avisos_sin_leer_titulo">%1$d avisos sin leer</string>
+    <string name="buscar_por_nombre">Buscar por nombre de la persona</string>
+    <string name="mis_andadores">Mis andadores</string>
+    <string name="resultados_busqueda">%1$d de %2$d</string>
+    <string name="andador">Andador</string>
+    <string name="anadir_andador">Añadir andador</string>
+    <string name="sin_andadores_titulo">Aún no tienes andadores</string>
+    <string name="sin_andadores_texto">Escanea el código QR del andador o introduce su identificador para empezar a cuidar de tu familiar.</string>
+    <string name="sin_resultados">No hay nadie con ese nombre</string>
+    <string name="mapa_andadores">Mapa de andadores</string>
+    <string name="centrar">Centrar</string>
+    <string name="sin_ubicacion_aun">Los andadores aún no han enviado su ubicación</string>
+    <string name="en_linea">En línea</string>
+    <string name="alerta">Alerta</string>
+    <string name="sin_conexion_corto">Sin conexión</string>
+    <string name="conectado">conectado</string>
+    <string name="desconectado">desconectado</string>
+    <string name="ultimos_avisos">Últimos avisos</string>
+    <string name="sin_avisos_recientes">No hay avisos recientes. ¡Todo tranquilo!</string>
+    <string name="mqtt_conectando">Conectando con el broker…</string>
+    <string name="mqtt_error">No se puede conectar con el broker</string>
+    <string name="mqtt_esperando">Esperando mensajes de la Raspberry Pi…</string>
+    <string name="pasarela_desconocida">Raspberry Pi: sin noticias todavía</string>
+    <string name="pasarela_en_linea">Raspberry Pi (pasarela) en línea</string>
+    <string name="pasarela_fuera_linea">Raspberry Pi (pasarela) fuera de línea</string>
+    <string name="resumen_andadores">andadores</string>
+    <string name="resumen_caidas_hoy">caídas hoy</string>
+    <string name="resumen_fuera_zona">fuera de zona</string>
+    <string name="andado_hoy_x">%1$s andado hoy</string>
+    <string name="historia_descripcion">%1$s, %2$s, %3$s</string>
+    <string name="modo_noche">Modo noche</string>
+    <string name="foto_perfil">Foto de perfil</string>
+    <string name="modo_avion_activado">Modo avión activado: no recibirás avisos hasta que lo quites</string>
+    <string name="permiso_notificaciones_explicacion">Activa las notificaciones para recibir al momento las caídas y los SOS de tus andadores.</string>
+    <string name="permitir">Permitir</string>
+    <string name="ahora_no">Ahora no</string>
+    <string name="seguro_cerrar_sesion">¿Seguro que quieres cerrar la sesión? Dejarás de recibir avisos en este móvil.</string>
+</resources>

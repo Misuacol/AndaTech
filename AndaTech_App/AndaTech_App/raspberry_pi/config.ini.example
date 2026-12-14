@@ -1,0 +1,107 @@
+# =====================================================================
+#  Configuración de la pasarela AndaTech (cópiala como config.ini; ya rellenada para andador01)
+# =====================================================================
+[general]
+# ID del andador cuyos sensores llegan a esta Raspberry (el del QR)
+andador_id = andador01
+nombre = Andador AndaTech
+# Código de vinculación del QR (va dentro de qr_andador01.png).
+codigo = 3LJYB6
+# Prefijo de los topics MQTT. Debe ser EL MISMO que en la app ("andatech", en util/Ajustes.java).
+prefijo = andatech
+# Topic del formato antiguo (Sprint 2). Déjalo vacío para no usarlo.
+topic_antiguo = andatech/andador01
+# Por seguridad, desde el broker público solo se aceptan andadores que ya existen
+crear_andadores_desde_nube = false
+
+[mqtt_local]
+# Mosquitto de la propia Raspberry. Solo escucha en la propia Raspberry (simulador y pruebas):
+# las placas envían por UDP al M5Stack central. Si alguna placa publicara por MQTT directamente
+# aquí (formato del Sprint 2), cambia en mosquitto/andatech.conf "listener 1883 127.0.0.1" por
+# "listener 1883" y vuelve a ejecutar instalar.sh.
+activar = true
+host = localhost
+puerto = 1883
+usuario =
+clave =
+
+[mqtt_nube]
+# Broker al que se conecta la app desde cualquier red (datos móviles incluidos).
+# Es público: las órdenes y avisos que llegan por aquí solo se aceptan si van FIRMADOS con el
+# código de vinculación, y por él no viaja la posición ni ningún nombre.
+# Para cifrar la conexión: puerto = 8883 (TLS). La app ya usa sola el 8883 si el 1883 está bloqueado.
+activar = true
+host = broker.hivemq.com
+puerto = 1883
+tls = false
+usuario =
+clave =
+
+[firebase]
+# Clave privada de la cuenta de servicio (Consola Firebase → Configuración del proyecto →
+# Cuentas de servicio → Generar nueva clave privada). ¡No la subas nunca a GitHub!
+credenciales = credenciales.json
+# Firebase Storage necesita el plan Blaze; con el plan gratuito (Spark) la foto de la caída se
+# guarda como miniatura dentro del aviso en Firestore. Si activáis Blaze: andatech-7c91c.firebasestorage.app
+bucket =
+
+[intervalos]
+# Cada cuánto se escribe el estado en Firestore (s) y cada cuánto se guarda una lectura
+firestore_s = 10
+lectura_s = 300
+lectura_andando_s = 60
+
+[alertas]
+temp_max = 32
+temp_min = 12
+bateria_baja = 20
+obstaculo_cm = 50
+obstaculo_espera_s = 300
+inactividad_min = 120
+inactividad_desde = 9
+inactividad_hasta = 21
+sin_datos_min = 3
+
+[ubicacion]
+# Ubicación fija (casa / residencia) si el andador no lleva GPS. Ej.: 38.99677 / -0.16610
+lat =
+lon =
+# GPS opcional por el UART de la Raspberry (p. ej. /dev/serial0, módulo NEO-6M)
+gps_puerto =
+gps_baudios = 9600
+
+[udp]
+# Recibe mensajes del firmware (CAIDA;pico;fuerza;grados · INC;grados;giro · SOS…)
+escuchar = true
+puerto_escucha = 4210
+# Reenvía las órdenes de la app (SONAR, LUZ_ON, LUZ_OFF, CAIDA_OK, RECORDATORIO;texto)
+puerto_ordenes = 4211
+# Difusión en la red AndaTech-M5 (por la WiFi; 255.255.255.255 saldría por el cable)
+difusion = 192.168.4.255
+# IPs concretas de los M5Stack/ESP32 separadas por comas (opcional), p. ej. 192.168.4.1
+destinos =
+# M5Stack Basic central (crea la WiFi AndaTech-M5). Cada 3 s se le envía "PASARELA;1" para que
+# reenvíe a la Raspberry todo lo que recibe de las placas; la luz se le pide con "APP_LUZ;1/0".
+central = 192.168.4.1
+puerto_central = 4210
+latido_s = 3
+# Solo se aceptan mensajes UDP y fotos (POST /foto) desde estas redes: la WiFi del andador
+# (AndaTech-M5) y la propia Raspberry. Así nadie de otra red puede inventar caídas.
+redes_permitidas = 192.168.4.0/24, 127.0.0.0/8
+
+[http]
+# Servidor que recibe la foto de la caída del CoreS3: SERVIDOR_FOTOS = "http://IP:5000/foto"
+activar = true
+puerto = 5000
+
+[gpio]
+# Zumbador y LED en la Raspberry (gpiozero). Pines BCM.
+activar = true
+zumbador = 18
+led = 23
+
+[camara]
+# Cámara de la Raspberry (opcional): foto de la caída si el CoreS3 no envía la suya
+camara_pi = false
+espera_s = 15
+comando = rpicam-still -n -t 800 --width 800 --height 600 -o {salida}

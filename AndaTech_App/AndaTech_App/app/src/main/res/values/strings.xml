@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">AndaTech</string>
+    <string name="eslogan">Cada paso, más seguro</string>
+
+    <!-- Navegación -->
+    <string name="inicio">Inicio</string>
+    <string name="notificaciones">Notificaciones</string>
+    <string name="acerca_de">Acerca de</string>
+    <string name="perfil">Perfil</string>
+    <string name="ajustes">Ajustes</string>
+    <string name="estadisticas">Estadísticas</string>
+    <string name="mapa">Mapa</string>
+    <string name="consola_mqtt">Diagnóstico técnico</string>
+    <string name="cerrar_sesion">Cerrar sesión</string>
+    <string name="abrir_menu">Abrir menú</string>
+    <string name="cerrar_menu">Cerrar menú</string>
+    <string name="volver">Volver</string>
+    <string name="logo_inicio">Logotipo de AndaTech. Ir al inicio</string>
+
+    <!-- Comunes -->
+    <string name="guardar">Guardar</string>
+    <string name="cancelar">Cancelar</string>
+    <string name="aceptar">Aceptar</string>
+    <string name="eliminar">Eliminar</string>
+    <string name="editar">Editar</string>
+    <string name="anadir">Añadir</string>
+    <string name="ver">Ver</string>
+    <string name="ver_todas">Ver todas</string>
+    <string name="llamar">Llamar</string>
+    <string name="enviar_sms">SMS</string>
+    <string name="compartir">Compartir</string>
+    <string name="cerrar">Cerrar</string>
+    <string name="reintentar">Reintentar</string>
+    <string name="detener">Detener</string>
+    <string name="cargando">Cargando…</string>
+    <string name="hoy">Hoy</string>
+    <string name="ayer">Ayer</string>
+    <string name="sin_fecha">Sin fecha</string>
+    <string name="sin_datos">Sin datos</string>
+    <string name="no_disponible">No disponible</string>
+    <string name="buenos_dias">Buenos días</string>
+    <string name="buenas_tardes">Buenas tardes</string>
+    <string name="buenas_noches">Buenas noches</string>
+    <string name="saludo_nombre">%1$s, %2$s</string>
+    <string name="sin_app_para_abrir">No hay ninguna aplicación para abrir esto</string>
+    <string name="sin_conexion">Sin conexión a Internet. Los datos se actualizarán al volver la conexión.</string>
+    <string name="error_permiso">No tienes permiso para ver estos datos.</string>
+    <string name="error_no_existe">El elemento ya no existe</string>
+    <string name="error_generico">Algo ha fallado. Inténtalo de nuevo.</string>
+    <string name="permiso_denegado_ajustes">Has denegado el permiso. Puedes activarlo en los ajustes de la app.</string>
+    <string name="abrir_ajustes">Abrir ajustes</string>
+
+    <!-- Gravedad (caídas y avisos) -->
+    <string name="gravedad_leve">Leve</string>
+    <string name="gravedad_moderada">Moderada</string>
+    <string name="gravedad_grave">Grave</string>
+    <string name="gravedad_info">Información</string>
+    <string name="leyenda_gravedad">Gravedad de las caídas</string>
+    <string name="leyenda_leve">Leve · menos de 2 g</string>
+    <string name="leyenda_moderada">Moderada · 2 a 4 g</string>
+    <string name="leyenda_grave">Grave · 4 g o más</string>
+
+    <!-- Tipos de aviso -->
+    <string name="tipo_caida">Caída</string>
+    <string name="tipo_sos">SOS</string>
+    <string name="tipo_obstaculo">Obstáculo</string>
+    <string name="tipo_temperatura">Temperatura</string>
+    <string name="tipo_bateria">Batería</string>
+    <string name="tipo_zona">Zona segura</string>
+    <string name="tipo_conexion">Conexión</string>
+    <string name="tipo_inactividad">Inactividad</string>
+    <string name="tipo_nota">Nota</string>
+    <string name="tipo_info">Información</string>
+
+    <!-- Filtros -->
+    <string name="filtro_todos">Todos</string>
+    <string name="filtro_no_leidos">Sin leer</string>
+    <string name="filtro_todos_los_avisos">Todos los avisos</string>
+    <string name="desde_fecha">desde %1$s</string>
+    <string name="hasta_fecha">hasta %1$s</string>
+
+    <!-- Notificaciones del sistema -->
+    <string name="canal_urgente">Alertas urgentes</string>
+    <string name="canal_urgente_desc">Caídas graves y botón SOS. Suenan y vibran aunque el móvil esté en silencio.</string>
+    <string name="canal_avisos">Avisos del andador</string>
+    <string name="canal_avisos_desc">Caídas leves y moderadas, temperatura, batería, zona segura y conexión.</string>
+    <string name="canal_servicio">Vigilancia en segundo plano</string>
+    <string name="canal_servicio_desc">Notificación fija mientras AndaTech vigila tus andadores.</string>
+    <string name="marcar_atendido">Atendido</string>
+    <string name="tienes_avisos_nuevos">Tienes avisos nuevos de tus andadores</string>
+    <string name="vigilancia_activa">AndaTech está vigilando</string>
+    <string name="vigilando_andadores">Vigilando %1$d andadores</string>
+    <string name="ultimo_aviso_a">último aviso a las %1$s</string>
+    <string name="bateria_movil_baja">Batería del móvil baja</string>
+    <string name="bateria_movil_baja_texto">Carga el móvil: si se apaga no recibirás los avisos de caídas y SOS.</string>
+</resources>

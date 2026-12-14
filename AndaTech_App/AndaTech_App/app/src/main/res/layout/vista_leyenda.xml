@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Leyenda de colores por gravedad: Leve (verde azulado) · Moderada (ámbar) · Grave (rojo) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:orientation="horizontal">
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/gravedad_leve"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/texto_secundario"
+        app:drawableStartCompat="@drawable/fondo_punto_ok"
+        app:drawableTint="@color/leve_acento" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/gravedad_moderada"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/texto_secundario"
+        app:drawableStartCompat="@drawable/fondo_punto_ok"
+        app:drawableTint="@color/moderada_acento" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="16dp"
+        android:drawablePadding="6dp"
+        android:gravity="center_vertical"
+        android:text="@string/gravedad_grave"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/texto_secundario"
+        app:drawableStartCompat="@drawable/fondo_punto_ok"
+        app:drawableTint="@color/grave_acento" />
+</LinearLayout>

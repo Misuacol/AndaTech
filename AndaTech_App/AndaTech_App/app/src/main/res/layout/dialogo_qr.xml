@@ -1,0 +1,44 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Código QR del andador para vincular a otro cuidador (andatech://andador/{id}?codigo=...) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="20dp">
+
+    <ImageView
+        android:id="@+id/imagenQr"
+        android:layout_width="220dp"
+        android:layout_height="220dp"
+        android:background="@color/blanco"
+        android:contentDescription="@string/codigo_qr"
+        android:padding="8dp" />
+
+    <TextView
+        android:id="@+id/textoCodigoQr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="12dp"
+        android:letterSpacing="0.2"
+        android:textAppearance="@style/TextAppearance.AndaTech.Titulo"
+        android:textColor="@color/texto_principal"
+        android:textIsSelectable="true" />
+
+    <TextView
+        android:id="@+id/textoIdQr"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/texto_secundario"
+        android:textIsSelectable="true" />
+
+    <TextView
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="10dp"
+        android:gravity="center"
+        android:text="@string/qr_explicacion"
+        android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+        android:textColor="@color/texto_secundario" />
+</LinearLayout>

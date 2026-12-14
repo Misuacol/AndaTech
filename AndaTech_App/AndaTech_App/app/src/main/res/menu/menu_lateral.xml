@@ -1,0 +1,39 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- MENÚ HAMBURGUESA (NavigationView) -->
+<menu xmlns:android="http://schemas.android.com/apk/res/android">
+    <group
+        android:id="@+id/grupoPrincipal"
+        android:checkableBehavior="single">
+        <item
+            android:id="@+id/nav_inicio"
+            android:checked="true"
+            android:icon="@drawable/ic_inicio"
+            android:title="@string/inicio" />
+        <item
+            android:id="@+id/nav_notificaciones"
+            android:icon="@drawable/ic_notificaciones"
+            android:title="@string/notificaciones" />
+        <item
+            android:id="@+id/nav_mapa"
+            android:icon="@drawable/ic_mapa"
+            android:title="@string/mapa_andadores" />
+    </group>
+    <group android:id="@+id/grupoCuenta">
+        <item
+            android:id="@+id/nav_perfil"
+            android:icon="@drawable/ic_perfil"
+            android:title="@string/perfil" />
+        <item
+            android:id="@+id/nav_ajustes"
+            android:icon="@drawable/ic_ajustes"
+            android:title="@string/ajustes" />
+        <item
+            android:id="@+id/nav_acerca"
+            android:icon="@drawable/ic_info"
+            android:title="@string/acerca_de" />
+        <item
+            android:id="@+id/nav_salir"
+            android:icon="@drawable/ic_salir"
+            android:title="@string/cerrar_sesion" />
+    </group>
+</menu>

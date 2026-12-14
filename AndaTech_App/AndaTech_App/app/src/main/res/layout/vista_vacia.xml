@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Estado vacío reutilizable (icono grande + título + texto) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_horizontal"
+    android:orientation="vertical"
+    android:padding="24dp">
+
+    <ImageView
+        android:id="@+id/iconoVacio"
+        android:layout_width="72dp"
+        android:layout_height="72dp"
+        android:background="@drawable/fondo_circulo"
+        android:backgroundTint="@color/superficie_alta"
+        android:importantForAccessibility="no"
+        android:padding="18dp"
+        app:srcCompat="@drawable/ic_notif_off"
+        app:tint="@color/texto_terciario" />
+
+    <TextView
+        android:id="@+id/tituloVacio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="14dp"
+        android:gravity="center"
+        android:text="@string/sin_avisos"
+        android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+        android:textColor="@color/texto_principal" />
+
+    <TextView
+        android:id="@+id/textoVacio"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="4dp"
+        android:gravity="center"
+        android:text="@string/sin_avisos_texto"
+        android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+        android:textColor="@color/texto_secundario" />
+</LinearLayout>

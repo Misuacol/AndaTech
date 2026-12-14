@@ -1,0 +1,6 @@
+paho-mqtt>=1.6
+firebase-admin>=6.5
+Pillow>=9.0
+qrcode>=7.4
+pyserial>=3.5
+gpiozero>=2.0

@@ -1,0 +1,6 @@
+credenciales.json
+*.json.bak
+config.ini
+almacen_pruebas.json
+venv/
+__pycache__/

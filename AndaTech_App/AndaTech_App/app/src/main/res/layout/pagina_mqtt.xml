@@ -1,0 +1,331 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- CONSOLA MQTT: estado de la conexión, presencia de la pasarela (Raspberry Pi), latencia,
+     órdenes a los andadores, evento de prueba y mensajes en directo (RecyclerView) -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizMqtt"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    tools:context=".ConsolaMqttActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/barra_superior"
+        app:elevation="0dp">
+
+        <include layout="@layout/barra_superior" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="32dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fondo_cabecera_redondeada"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="20dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/consola_mqtt"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/brokerConsola"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/azul_cielo"
+                    android:textIsSelectable="true" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="6dp">
+
+                    <TextView
+                        android:id="@+id/pastillaConexionMqtt"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/fondo_punto_gris" />
+
+                    <TextView
+                        android:id="@+id/pastillaPasarela"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/ic_pasarela"
+                        app:drawableTint="@color/blanco" />
+
+                    <TextView
+                        android:id="@+id/pastillaLatencia"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/ic_latencia"
+                        app:drawableTint="@color/blanco" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnReconectarMqtt"
+                        style="@style/AndaTech.Boton.BannerLleno"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/reconectar"
+                        app:icon="@drawable/ic_refrescar" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnPingMqtt"
+                        style="@style/AndaTech.Boton.Banner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/ping"
+                        app:icon="@drawable/ic_ping" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/margen_pantalla">
+
+                <!-- Órdenes y evento de prueba -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/ordenes_andador"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo.Desplegable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:hint="@string/andador"
+                            app:startIconDrawable="@drawable/ic_andar">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/andadorConsola"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="none" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <LinearLayout
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:orientation="horizontal">
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnSonarConsola"
+                                style="@style/AndaTech.Boton.Tonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_weight="1"
+                                android:text="@string/sonar"
+                                app:icon="@drawable/ic_sonar" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnLuzOnConsola"
+                                style="@style/AndaTech.Boton.Tonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/luz_on"
+                                app:icon="@drawable/ic_luz" />
+
+                            <com.google.android.material.button.MaterialButton
+                                android:id="@+id/btnLuzOffConsola"
+                                style="@style/AndaTech.Boton.Tonal"
+                                android:layout_width="0dp"
+                                android:layout_height="wrap_content"
+                                android:layout_marginStart="6dp"
+                                android:layout_weight="1"
+                                android:text="@string/luz_off"
+                                app:icon="@drawable/ic_luz_off" />
+                        </LinearLayout>
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="14dp"
+                            android:text="@string/evento_prueba"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+                            android:textColor="@color/texto_principal" />
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:text="@string/evento_prueba_texto"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario" />
+
+                        <com.google.android.material.chip.ChipGroup
+                            android:id="@+id/chipsGravedadPrueba"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            app:selectionRequired="true"
+                            app:singleSelection="true">
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/pruebaLeve"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:checked="true"
+                                android:text="@string/caida_leve" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/pruebaModerada"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/caida_moderada" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/pruebaGrave"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/caida_grave" />
+
+                            <com.google.android.material.chip.Chip
+                                android:id="@+id/pruebaSos"
+                                style="@style/AndaTech.Chip.Filtro"
+                                android:layout_width="wrap_content"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tipo_sos" />
+                        </com.google.android.material.chip.ChipGroup>
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnPublicarPrueba"
+                            style="@style/AndaTech.Boton.Contorno"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/publicar_prueba"
+                            app:icon="@drawable/ic_enviar" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- Mensajes en directo -->
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:id="@+id/tituloMensajes"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/mensajes_directo"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Titulo"
+                        android:textColor="@color/texto_principal" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnLimpiarMqtt"
+                        style="@style/AndaTech.Boton.Texto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/limpiar"
+                        app:icon="@drawable/ic_limpiar" />
+                </LinearLayout>
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipsDireccion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    app:selectionRequired="true"
+                    app:singleSelection="true">
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/dirTodos"
+                        style="@style/AndaTech.Chip.Filtro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:checked="true"
+                        android:text="@string/filtro_todos" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/dirEntrantes"
+                        style="@style/AndaTech.Chip.Filtro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/entrantes" />
+
+                    <com.google.android.material.chip.Chip
+                        android:id="@+id/dirSalientes"
+                        style="@style/AndaTech.Chip.Filtro"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/salientes" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <androidx.recyclerview.widget.RecyclerView
+                    android:id="@+id/listaMensajes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp"
+                    android:nestedScrollingEnabled="false" />
+
+                <TextView
+                    android:id="@+id/sinMensajes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:padding="24dp"
+                    android:text="@string/mqtt_esperando"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/texto_secundario" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

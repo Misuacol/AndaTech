@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Rectángulo redondeado blanco: se colorea en tiempo de ejecución con backgroundTint
+     (por ejemplo, el chip de gravedad LEVE / MODERADA / GRAVE). -->
+<shape xmlns:android="http://schemas.android.com/apk/res/android" android:shape="rectangle">
+    <solid android:color="@color/blanco" />
+    <corners android:radius="@dimen/radio_pequeno" />
+</shape>

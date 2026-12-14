@@ -1,0 +1,171 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- INICIO DE SESIÓN con interfaz personalizada: correo y Google -->
+<ScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/raizLogin"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    android:fillViewport="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center"
+        android:orientation="vertical"
+        android:padding="24dp">
+
+        <ImageView
+            android:layout_width="96dp"
+            android:layout_height="96dp"
+            android:background="@drawable/fondo_circulo"
+            android:backgroundTint="@color/azul_noche"
+            android:importantForAccessibility="no"
+            android:padding="6dp"
+            app:srcCompat="@drawable/ic_splash" />
+
+        <ImageView
+            android:layout_width="220dp"
+            android:layout_height="28dp"
+            android:layout_marginTop="16dp"
+            android:contentDescription="@string/app_name"
+            app:srcCompat="@drawable/logo_tema" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="20dp"
+            android:text="@string/bienvenido"
+            android:textAppearance="@style/TextAppearance.AndaTech.Display"
+            android:textColor="@color/texto_principal" />
+
+        <TextView
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:gravity="center"
+            android:text="@string/inicia_sesion_cuidador"
+            android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+            android:textColor="@color/texto_secundario" />
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AndaTech.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="24dp">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="20dp">
+
+                <com.google.android.material.progressindicator.LinearProgressIndicator
+                    android:id="@+id/progresoLogin"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginBottom="12dp"
+                    android:indeterminate="true"
+                    android:visibility="gone" />
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/AndaTech.Campo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:hint="@string/correo_ob"
+                    app:startIconDrawable="@drawable/ic_correo">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/loginCorreo"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="emailAddress"
+                        android:inputType="textEmailAddress" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <com.google.android.material.textfield.TextInputLayout
+                    style="@style/AndaTech.Campo"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="12dp"
+                    android:hint="@string/contrasena_ob"
+                    app:endIconMode="password_toggle"
+                    app:startIconDrawable="@drawable/ic_candado">
+
+                    <com.google.android.material.textfield.TextInputEditText
+                        android:id="@+id/loginContrasena"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:autofillHints="password"
+                        android:inputType="textPassword" />
+                </com.google.android.material.textfield.TextInputLayout>
+
+                <TextView
+                    android:id="@+id/loginOlvidasteContrasena"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_gravity="end"
+                    android:background="?attr/selectableItemBackground"
+                    android:gravity="center_vertical"
+                    android:minHeight="48dp"
+                    android:text="@string/olvidaste_contrasena"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/texto_enlace" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/loginBtnIniciarSesion"
+                    style="@style/AndaTech.Boton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/iniciar_sesion" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:layout_marginBottom="6dp"
+                    android:gravity="center"
+                    android:text="@string/o_continua_con"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/loginBtnIniciarSesionGoogle"
+                    style="@style/AndaTech.Boton.Contorno"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:text="@string/continuar_google"
+                    android:textColor="@color/texto_principal"
+                    app:icon="@drawable/fui_ic_googleg_color_24dp"
+                    app:iconTint="@null" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/loginBtnIniciarSesionFacebook"
+                    style="@style/AndaTech.Boton"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/continuar_facebook"
+                    android:textColor="@android:color/white"
+                    app:backgroundTint="@color/facebook_azul"
+                    app:icon="@drawable/ic_facebook"
+                    app:iconSize="22dp"
+                    app:iconTint="@android:color/white" />
+
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/loginIrRegistro"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:background="?attr/selectableItemBackground"
+            android:gravity="center"
+            android:minHeight="48dp"
+            android:padding="8dp"
+            android:text="@string/no_tienes_cuenta"
+            android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+            android:textColor="@color/texto_enlace" />
+    </LinearLayout>
+</ScrollView>

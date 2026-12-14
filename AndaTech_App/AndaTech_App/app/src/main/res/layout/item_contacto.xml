@@ -1,0 +1,64 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Fila de un contacto de emergencia: iniciales, nombre, relación, teléfono, SMS y llamada -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:gravity="center_vertical"
+    android:minHeight="64dp"
+    android:orientation="horizontal"
+    android:paddingTop="6dp"
+    android:paddingBottom="6dp">
+
+    <TextView
+        android:id="@+id/inicialesContacto"
+        android:layout_width="@dimen/avatar_pequeno"
+        android:layout_height="@dimen/avatar_pequeno"
+        android:background="@drawable/fondo_circulo"
+        android:gravity="center"
+        android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+        android:textColor="@color/blanco" />
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="12dp"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/nombreContacto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:drawablePadding="6dp"
+            android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+            android:textColor="@color/texto_principal" />
+
+        <TextView
+            android:id="@+id/detalleContacto"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+            android:textColor="@color/texto_secundario" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/btnSmsContacto"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/enviar_sms"
+        android:src="@drawable/ic_sms"
+        app:tint="@color/primario" />
+
+    <ImageButton
+        android:id="@+id/btnLlamarContacto"
+        android:layout_width="44dp"
+        android:layout_height="44dp"
+        android:layout_marginStart="4dp"
+        android:background="@drawable/fondo_circulo"
+        android:backgroundTint="@color/ok_fondo"
+        android:contentDescription="@string/llamar"
+        android:src="@drawable/ic_llamar"
+        app:tint="@color/ok_acento" />
+</LinearLayout>

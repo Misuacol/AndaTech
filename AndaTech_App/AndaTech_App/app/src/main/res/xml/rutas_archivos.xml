@@ -1,0 +1,12 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Carpetas que comparte el FileProvider (${applicationId}.archivos):
+     - compartir/: imágenes que se envían a otras apps (QR del andador)
+     - fotos/: fotos tomadas con la cámara para el perfil o la persona mayor -->
+<paths>
+    <cache-path
+        name="compartir"
+        path="compartir/" />
+    <cache-path
+        name="fotos"
+        path="fotos/" />
+</paths>

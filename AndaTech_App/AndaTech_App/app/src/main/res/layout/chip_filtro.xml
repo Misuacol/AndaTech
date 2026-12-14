@@ -1,0 +1,6 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Chip de filtro que se crea por código (tipos de registro, andadores…) -->
+<com.google.android.material.chip.Chip xmlns:android="http://schemas.android.com/apk/res/android"
+    style="@style/AndaTech.Chip.Filtro"
+    android:layout_width="wrap_content"
+    android:layout_height="wrap_content" />

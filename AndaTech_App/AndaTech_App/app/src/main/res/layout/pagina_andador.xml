@@ -1,0 +1,232 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DETALLE DE UN ANDADOR: cabecera plegable (CollapsingToolbarLayout) con la foto y los datos
+     de la persona, acciones (editar / eliminar / llamar), PESTAÑAS (TabLayout + ViewPager2) y
+     botón flotante para llamar al contacto de emergencia -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizAndador"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    tools:context=".AndadorDetalleActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/barra_superior"
+        app:elevation="0dp">
+
+        <com.google.android.material.appbar.CollapsingToolbarLayout
+            android:id="@+id/colapsable"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:contentScrim="@color/barra_superior"
+            app:layout_scrollFlags="scroll|exitUntilCollapsed|snap"
+            app:scrimAnimationDuration="250"
+            app:titleEnabled="false">
+
+            <LinearLayout
+                android:id="@+id/cabeceraAndador"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="?attr/actionBarSize"
+                android:gravity="center_horizontal"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="18dp"
+                app:layout_collapseMode="parallax"
+                app:layout_collapseParallaxMultiplier="0.6">
+
+                <FrameLayout
+                    android:layout_width="104dp"
+                    android:layout_height="104dp"
+                    android:layout_marginTop="4dp">
+
+                    <View
+                        android:id="@+id/anilloAndador"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/fondo_anillo_historia" />
+
+                    <TextView
+                        android:id="@+id/inicialesAndador"
+                        android:layout_width="92dp"
+                        android:layout_height="92dp"
+                        android:layout_gravity="center"
+                        android:background="@drawable/fondo_circulo"
+                        android:gravity="center"
+                        android:maxLines="1"
+                        android:padding="14dp"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                        android:textColor="@color/blanco"
+                        app:autoSizeMaxTextSize="34sp"
+                        app:autoSizeMinTextSize="14sp"
+                        app:autoSizeTextType="uniform" />
+
+                    <ImageView
+                        android:id="@+id/fotoAndador"
+                        android:layout_width="92dp"
+                        android:layout_height="92dp"
+                        android:layout_gravity="center"
+                        android:contentDescription="@string/foto_persona" />
+
+                    <View
+                        android:id="@+id/puntoEstadoAndador"
+                        android:layout_width="20dp"
+                        android:layout_height="20dp"
+                        android:layout_gravity="bottom|end"
+                        android:layout_marginEnd="6dp"
+                        android:layout_marginBottom="6dp"
+                        android:background="@drawable/fondo_punto_gris" />
+                </FrameLayout>
+
+                <TextView
+                    android:id="@+id/nombrePersonaAndador"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:id="@+id/datosPersonaAndador"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+                    android:textColor="@color/azul_cielo" />
+
+                <TextView
+                    android:id="@+id/nombreAndadorDetalle"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:drawablePadding="6dp"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/blanco_roto"
+                    app:drawableStartCompat="@drawable/ic_andar"
+                    app:drawableTint="@color/blanco_roto" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    app:chipSpacingHorizontal="6dp"
+                    app:chipSpacingVertical="6dp">
+
+                    <TextView
+                        android:id="@+id/pastillaConexion"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/fondo_punto_gris" />
+
+                    <TextView
+                        android:id="@+id/pastillaBateria"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/ic_bateria"
+                        app:drawableTint="@color/blanco" />
+
+                    <TextView
+                        android:id="@+id/pastillaHoy"
+                        style="@style/AndaTech.Pastilla"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        app:drawableStartCompat="@drawable/ic_temporizador"
+                        app:drawableTint="@color/blanco" />
+                </com.google.android.material.chip.ChipGroup>
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="14dp"
+                    android:orientation="horizontal">
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditarAndador"
+                        style="@style/AndaTech.Boton.BannerLleno"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:text="@string/editar"
+                        app:icon="@drawable/ic_editar" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEliminarAndador"
+                        style="@style/AndaTech.Boton.Banner"
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:layout_weight="1"
+                        android:text="@string/eliminar"
+                        app:icon="@drawable/ic_eliminar" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnQrAndador"
+                        style="@style/AndaTech.Boton.Banner"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:layout_marginStart="8dp"
+                        android:contentDescription="@string/compartir_qr"
+                        android:paddingStart="12dp"
+                        android:paddingEnd="12dp"
+                        app:icon="@drawable/ic_qr"
+                        app:iconPadding="0dp" />
+                </LinearLayout>
+            </LinearLayout>
+
+            <com.google.android.material.appbar.MaterialToolbar
+                android:id="@+id/toolbar"
+                style="@style/AndaTech.Toolbar"
+                android:layout_width="match_parent"
+                android:layout_height="?attr/actionBarSize"
+                android:background="@android:color/transparent"
+                app:contentInsetStartWithNavigation="0dp"
+                app:layout_collapseMode="pin">
+
+                <ImageView
+                    android:id="@+id/logo"
+                    android:layout_width="@dimen/logo_toolbar_ancho"
+                    android:layout_height="@dimen/logo_toolbar_alto"
+                    android:background="?attr/selectableItemBackgroundBorderless"
+                    android:contentDescription="@string/logo_inicio"
+                    android:scaleType="fitStart"
+                    app:srcCompat="@drawable/logo_blanco" />
+            </com.google.android.material.appbar.MaterialToolbar>
+        </com.google.android.material.appbar.CollapsingToolbarLayout>
+
+        <com.google.android.material.tabs.TabLayout
+            android:id="@+id/pestanas"
+            style="@style/AndaTech.Tabs"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:tabGravity="start"
+            app:tabInlineLabel="true"
+            app:tabMode="scrollable" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.viewpager2.widget.ViewPager2
+        android:id="@+id/paginas"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior" />
+
+    <com.google.android.material.floatingactionbutton.ExtendedFloatingActionButton
+        android:id="@+id/fabLlamar"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_gravity="bottom|end"
+        android:layout_margin="16dp"
+        android:text="@string/llamar"
+        android:textColor="@color/blanco"
+        app:backgroundTint="@color/estado_alerta"
+        app:icon="@drawable/ic_contacto_emergencia"
+        app:iconTint="@color/blanco" />
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

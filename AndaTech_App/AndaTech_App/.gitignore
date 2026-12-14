@@ -1,0 +1,28 @@
+*.iml
+.gradle
+/local.properties
+/.idea/caches
+/.idea/libraries
+/.idea/modules.xml
+/.idea/workspace.xml
+/.idea/navEditor.xml
+/.idea/assetWizardSettings.xml
+.DS_Store
+/build
+/captures
+.externalNativeBuild
+.cxx
+local.properties
+# Claves y datos locales (no subir nunca)
+credenciales.json
+raspberry_pi/config.ini
+raspberry_pi/almacen_pruebas.json
+raspberry_pi/venv/
+__pycache__/
+*.pyc
+/app/build
+/.idea/
+*.apk
+*.aab
+# Clave privada de Firebase (cuenta de servicio): NUNCA a GitHub
+*firebase-adminsdk*.json

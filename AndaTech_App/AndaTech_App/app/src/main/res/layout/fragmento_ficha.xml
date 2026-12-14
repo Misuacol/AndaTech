@@ -1,0 +1,174 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pestaña FICHA MÉDICA: datos clínicos básicos (listas en el documento: alergias,
+     enfermedades, medicación) e HISTORIAL MÉDICO (subcolección) con filtro por tipo -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="96dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/margen_pantalla">
+
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AndaTech.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <LinearLayout
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:gravity="center_vertical"
+                    android:orientation="horizontal">
+
+                    <TextView
+                        android:layout_width="0dp"
+                        android:layout_height="wrap_content"
+                        android:layout_weight="1"
+                        android:drawablePadding="8dp"
+                        android:gravity="center_vertical"
+                        android:text="@string/ficha_medica"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                        android:textColor="@color/texto_principal"
+                        app:drawableStartCompat="@drawable/ic_medico"
+                        app:drawableTint="@color/grave_acento" />
+
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/btnEditarFicha"
+                        style="@style/AndaTech.Boton.Texto"
+                        android:layout_width="wrap_content"
+                        android:layout_height="wrap_content"
+                        android:text="@string/editar"
+                        app:icon="@drawable/ic_editar" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/datosFicha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:text="@string/alergias"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipsAlergias"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/enfermedades"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipsEnfermedades"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:text="@string/medicacion"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.google.android.material.chip.ChipGroup
+                    android:id="@+id/chipsMedicacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content" />
+
+                <TextView
+                    android:id="@+id/notasFicha"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/superficie_alta"
+                    android:padding="12dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/texto_principal" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <TextView
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/historial_medico"
+                android:textAppearance="@style/TextAppearance.AndaTech.Titulo"
+                android:textColor="@color/texto_principal" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnAnadirRegistro"
+                style="@style/AndaTech.Boton.Tonal"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/anadir"
+                app:icon="@drawable/ic_add" />
+        </LinearLayout>
+
+        <HorizontalScrollView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:scrollbars="none">
+
+            <com.google.android.material.chip.ChipGroup
+                android:id="@+id/chipsTipoRegistro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                app:selectionRequired="true"
+                app:singleLine="true"
+                app:singleSelection="true" />
+        </HorizontalScrollView>
+
+        <TextView
+            android:id="@+id/consultaHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="4dp"
+            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+            android:textColor="@color/texto_secundario" />
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaHistorial"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:nestedScrollingEnabled="false" />
+
+        <include
+            android:id="@+id/vacioHistorial"
+            layout="@layout/vista_vacia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:visibility="gone" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

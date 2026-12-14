@@ -1,0 +1,141 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pestaña AVISOS del andador: filtros rápidos (chips), lista agrupada por día con colores
+     por gravedad, deslizar para marcar como leído y nota manual -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:orientation="vertical">
+
+    <HorizontalScrollView
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:scrollbars="none">
+
+        <com.google.android.material.chip.ChipGroup
+            android:id="@+id/chipsAvisos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingTop="10dp"
+            android:paddingEnd="@dimen/margen_pantalla"
+            app:selectionRequired="true"
+            app:singleLine="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTodosAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:checked="true"
+                android:text="@string/filtro_todos" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipNoLeidosAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filtro_no_leidos" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipCaidasAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/filtro_caidas" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipLevesAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gravedad_leve" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipModeradasAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gravedad_moderada" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGravesAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/gravedad_grave" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipSosAvisos"
+                style="@style/AndaTech.Chip.Filtro"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:text="@string/tipo_sos" />
+        </com.google.android.material.chip.ChipGroup>
+    </HorizontalScrollView>
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:gravity="center_vertical"
+        android:orientation="horizontal"
+        android:paddingStart="@dimen/margen_pantalla"
+        android:paddingEnd="8dp">
+
+        <TextView
+            android:id="@+id/resumenAvisos"
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_weight="1"
+            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+            android:textColor="@color/texto_secundario" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNotaAvisos"
+            style="@style/AndaTech.Boton.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/nota"
+            app:icon="@drawable/ic_nota" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnLeidosAvisos"
+            style="@style/AndaTech.Boton.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@string/leidos"
+            app:icon="@drawable/ic_marcar_leido" />
+    </LinearLayout>
+
+    <FrameLayout
+        android:layout_width="match_parent"
+        android:layout_height="0dp"
+        android:layout_weight="1">
+
+        <androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/listaAvisosAndador"
+            android:layout_width="match_parent"
+            android:layout_height="match_parent"
+            android:clipToPadding="false"
+            android:paddingStart="@dimen/margen_pantalla"
+            android:paddingEnd="@dimen/margen_pantalla"
+            android:paddingBottom="96dp" />
+
+        <include
+            android:id="@+id/vacioAvisos"
+            layout="@layout/vista_vacia"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="40dp"
+            android:visibility="gone" />
+
+        <com.google.android.material.progressindicator.CircularProgressIndicator
+            android:id="@+id/cargandoAvisos"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="48dp"
+            android:indeterminate="true" />
+    </FrameLayout>
+</LinearLayout>

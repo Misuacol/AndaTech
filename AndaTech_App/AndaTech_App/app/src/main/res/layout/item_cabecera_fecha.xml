@@ -1,0 +1,13 @@
+<?xml version="1.0" encoding="utf-8"?>
+<TextView xmlns:android="http://schemas.android.com/apk/res/android"
+    android:id="@+id/textoCabecera"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:accessibilityHeading="true"
+    android:paddingStart="@dimen/margen_pantalla"
+    android:paddingEnd="@dimen/margen_pantalla"
+    android:paddingTop="14dp"
+    android:paddingBottom="8dp"
+    android:textAllCaps="true"
+    android:textAppearance="@style/TextAppearance.AndaTech.Etiqueta"
+    android:textColor="@color/texto_secundario" />

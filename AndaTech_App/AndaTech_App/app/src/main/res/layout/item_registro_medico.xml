@@ -1,0 +1,67 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Registro del historial médico: icono por tipo, título, fecha, profesional y adjunto -->
+<com.google.android.material.card.MaterialCardView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    style="@style/AndaTech.Card.Contorno"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:layout_marginBottom="10dp"
+    android:clickable="true"
+    android:focusable="true">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="horizontal"
+        android:padding="14dp">
+
+        <ImageView
+            android:id="@+id/iconoRegistro"
+            android:layout_width="40dp"
+            android:layout_height="40dp"
+            android:background="@drawable/fondo_circulo"
+            android:backgroundTint="@color/contenedor_primario"
+            android:importantForAccessibility="no"
+            android:padding="9dp"
+            app:tint="@color/primario" />
+
+        <LinearLayout
+            android:layout_width="0dp"
+            android:layout_height="wrap_content"
+            android:layout_marginStart="12dp"
+            android:layout_weight="1"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/tituloRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+                android:textColor="@color/texto_principal" />
+
+            <TextView
+                android:id="@+id/metaRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                android:textColor="@color/texto_secundario" />
+
+            <TextView
+                android:id="@+id/descripcionRegistro"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:layout_marginTop="4dp"
+                android:maxLines="4"
+                android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                android:textColor="@color/texto_principal" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/adjuntoRegistro"
+                style="@style/AndaTech.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:visibility="gone"
+                app:chipIcon="@drawable/ic_informe" />
+        </LinearLayout>
+    </LinearLayout>
+</com.google.android.material.card.MaterialCardView>

@@ -1,0 +1,315 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- DETALLE DE UN AVISO (BottomSheet): colores según la gravedad, datos del sensor, foto de la
+     caída, ubicación, contacto de emergencia y acciones (atendido, llamar, compartir) -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:paddingStart="20dp"
+        android:paddingEnd="20dp"
+        android:paddingBottom="24dp">
+
+        <com.google.android.material.bottomsheet.BottomSheetDragHandleView
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:gravity="center_vertical"
+            android:orientation="horizontal">
+
+            <ImageView
+                android:id="@+id/iconoHoja"
+                android:layout_width="56dp"
+                android:layout_height="56dp"
+                android:background="@drawable/fondo_circulo"
+                android:importantForAccessibility="no"
+                android:padding="14dp"
+                app:srcCompat="@drawable/ic_caida" />
+
+            <LinearLayout
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="14dp"
+                android:layout_weight="1"
+                android:orientation="vertical">
+
+                <TextView
+                    android:id="@+id/tituloHoja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Titulo"
+                    android:textColor="@color/texto_principal" />
+
+                <TextView
+                    android:id="@+id/fechaHoja"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="2dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/texto_secundario" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <com.google.android.material.chip.ChipGroup
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp">
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipGravedadHoja"
+                style="@style/AndaTech.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false"
+                app:chipStrokeWidth="0dp" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipTipoHoja"
+                style="@style/AndaTech.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false" />
+
+            <com.google.android.material.chip.Chip
+                android:id="@+id/chipEstadoHoja"
+                style="@style/AndaTech.Chip"
+                android:layout_width="wrap_content"
+                android:layout_height="wrap_content"
+                android:clickable="false" />
+        </com.google.android.material.chip.ChipGroup>
+
+        <TextView
+            android:id="@+id/descripcionHoja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+            android:textColor="@color/texto_principal" />
+
+        <!-- Persona y andador -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tarjetaPersonaHoja"
+            style="@style/AndaTech.Card.Contorno"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="16dp"
+            android:clickable="true"
+            android:focusable="true">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:gravity="center_vertical"
+                android:orientation="horizontal"
+                android:padding="12dp">
+
+                <FrameLayout
+                    android:layout_width="@dimen/avatar_mediano"
+                    android:layout_height="@dimen/avatar_mediano">
+
+                    <TextView
+                        android:id="@+id/inicialesPersonaHoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:background="@drawable/fondo_circulo"
+                        android:gravity="center"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+                        android:textColor="@color/blanco" />
+
+                    <ImageView
+                        android:id="@+id/fotoPersonaHoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="match_parent"
+                        android:contentDescription="@string/foto_persona" />
+                </FrameLayout>
+
+                <LinearLayout
+                    android:layout_width="0dp"
+                    android:layout_height="wrap_content"
+                    android:layout_marginStart="12dp"
+                    android:layout_weight="1"
+                    android:orientation="vertical">
+
+                    <TextView
+                        android:id="@+id/nombrePersonaHoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
+                        android:textColor="@color/texto_principal" />
+
+                    <TextView
+                        android:id="@+id/andadorHoja"
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                        android:textColor="@color/texto_secundario" />
+                </LinearLayout>
+
+                <ImageView
+                    android:layout_width="24dp"
+                    android:layout_height="24dp"
+                    android:importantForAccessibility="no"
+                    app:srcCompat="@drawable/ic_chevron"
+                    app:tint="@color/texto_terciario" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Foto tomada por la cámara del M5Stack CoreS3 al detectar la caída -->
+        <com.google.android.material.card.MaterialCardView
+            android:id="@+id/tarjetaFotoHoja"
+            style="@style/AndaTech.Card.Contorno"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:visibility="gone">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical">
+
+                <ImageView
+                    android:id="@+id/fotoHoja"
+                    android:layout_width="match_parent"
+                    android:layout_height="220dp"
+                    android:background="@color/superficie_alta"
+                    android:contentDescription="@string/foto_caida"
+                    android:scaleType="centerCrop" />
+
+                <TextView
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:drawablePadding="6dp"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:text="@string/foto_caida_texto"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/texto_secundario"
+                    app:drawableStartCompat="@drawable/ic_camara"
+                    app:drawableTint="@color/texto_secundario" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <TextView
+            android:id="@+id/tituloDatosHoja"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/datos_del_sensor"
+            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+            android:textColor="@color/texto_principal" />
+
+        <LinearLayout
+            android:id="@+id/contenedorDatosHoja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="6dp"
+            android:orientation="vertical" />
+
+        <LinearLayout
+            android:id="@+id/filaUbicacionHoja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="14dp"
+            android:orientation="vertical">
+
+            <TextView
+                android:id="@+id/ubicacionHoja"
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:drawablePadding="8dp"
+                android:gravity="center_vertical"
+                android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                android:textColor="@color/texto_secundario"
+                app:drawableStartCompat="@drawable/ic_mapa"
+                app:drawableTint="@color/texto_secundario" />
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="horizontal">
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnMapaHoja"
+                    style="@style/AndaTech.Boton.Texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ver_en_mapa"
+                    app:icon="@drawable/ic_mapa" />
+
+                <com.google.android.material.button.MaterialButton
+                    android:id="@+id/btnLlegarHoja"
+                    style="@style/AndaTech.Boton.Texto"
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/como_llegar"
+                    app:icon="@drawable/ic_como_llegar" />
+            </LinearLayout>
+        </LinearLayout>
+
+        <TextView
+            android:id="@+id/atendidoPorHoja"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="10dp"
+            android:drawablePadding="8dp"
+            android:gravity="center_vertical"
+            android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+            android:textColor="@color/ok_texto"
+            android:visibility="gone"
+            app:drawableStartCompat="@drawable/ic_ok"
+            app:drawableTint="@color/ok_acento" />
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnAtendidoHoja"
+            style="@style/AndaTech.Boton"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="18dp"
+            android:text="@string/marcar_atendido"
+            app:icon="@drawable/ic_ok" />
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="8dp"
+            android:orientation="horizontal">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnLlamarHoja"
+                style="@style/AndaTech.Boton.Tonal"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/llamar"
+                app:icon="@drawable/ic_llamar" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btnCompartirHoja"
+                style="@style/AndaTech.Boton.Contorno"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="8dp"
+                android:layout_weight="1"
+                android:text="@string/compartir"
+                app:icon="@drawable/ic_compartir" />
+        </LinearLayout>
+
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/btnNoLeidoHoja"
+            style="@style/AndaTech.Boton.Texto"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_gravity="center_horizontal"
+            android:layout_marginTop="4dp"
+            android:text="@string/marcar_no_leido"
+            app:icon="@drawable/ic_notificaciones" />
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

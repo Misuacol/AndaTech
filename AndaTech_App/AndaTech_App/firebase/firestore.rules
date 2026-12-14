@@ -1,0 +1,301 @@
+rules_version = '2';
+
+// =====================================================================================
+//  REGLAS DE ACCESO A FIRESTORE · AndaTech
+//
+//  Modelo de datos
+//   usuarios/{uid}                          perfil del cuidador (colección raíz)
+//     └─ accesos/{id}                       historial de inicios de sesión (subcolección)
+//   andadores/{id}                          andador + persona mayor (colección raíz)
+//     ├─ eventos/{id}                       avisos: caídas, SOS, zona, batería… (subcolección)
+//     ├─ diario/{yyyy-MM-dd}                resumen diario para estadísticas
+//     ├─ lecturas/{id}                      lecturas de sensores y posiciones (recorrido)
+//     └─ historialMedico/{id}               ficha médica (consultas, informes, analíticas…)
+//
+//  Principios
+//   · Nadie lee nada sin iniciar sesión.
+//   · Un cuidador solo ve los andadores en cuya lista "cuidadores" aparece su uid.
+//   · Los datos de sensores (estado, estadísticas, hoy, último evento) los escribe solo la
+//     Raspberry Pi con el SDK de administración (no pasa por estas reglas).
+//   · Cada escritura se valida: campos permitidos, tipos, longitudes y quién puede cambiar qué.
+// =====================================================================================
+service cloud.firestore {
+  match /databases/{database}/documents {
+
+    // ------------------------------------------------------------- funciones generales
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function soy(uid) {
+      return autenticado() && request.auth.uid == uid;
+    }
+
+    // Campos que modifica una actualización
+    function cambiados() {
+      return request.resource.data.diff(resource.data).affectedKeys();
+    }
+
+    function soloCambia(campos) {
+      return cambiados().hasOnly(campos);
+    }
+
+    function noCambia(campos) {
+      return !cambiados().hasAny(campos);
+    }
+
+    function textoCorto(valor, maximo) {
+      return valor is string && valor.size() <= maximo;
+    }
+
+    function andador(id) {
+      return get(/databases/$(database)/documents/andadores/$(id));
+    }
+
+    function esCuidadorDe(id) {
+      return autenticado() && request.auth.uid in andador(id).data.get('cuidadores', []);
+    }
+
+    function esPropietarioDe(id) {
+      return autenticado() && andador(id).data.get('propietario', '') == request.auth.uid;
+    }
+
+    // ================================================================ usuarios/{uid}
+    match /usuarios/{uid} {
+      function camposPerfil() {
+        return ['nombre', 'nombreBusqueda', 'correo', 'telefono', 'fotoUrl', 'fotoProveedor', 'rol', 'parentesco',
+                'centro', 'andadores', 'preferencias', 'fechaRegistro', 'ultimoAcceso', 'numeroAccesos',
+                'dispositivo', 'android', 'versionApp', 'metodoAcceso', 'actualizado', 'plataforma'];
+      }
+
+      // Valida un campo de texto solo si viene en la escritura (alta) o si cambia (edición)
+      function textoAlta(campo, maximo) {
+        return !(campo in request.resource.data) || textoCorto(request.resource.data[campo], maximo);
+      }
+
+      function textoSiCambia(campo, maximo) {
+        return !(campo in cambiados()) || textoCorto(request.resource.data[campo], maximo);
+      }
+
+      function otrosValoresValidos() {
+        let d = request.resource.data;
+        return d.get('andadores', []) is list
+          && d.get('preferencias', {}) is map
+          && d.get('fotoUrl', '') is string && d.get('fotoUrl', '').size() < 400000;
+      }
+
+      // Cada cuidador solo lee y escribe SU perfil
+      allow read: if soy(uid);
+      allow create: if soy(uid)
+        && request.resource.data.keys().hasOnly(camposPerfil())
+        && request.resource.data.get('rol', 'cuidador') == 'cuidador'     // nadie se asigna otro rol
+        && textoAlta('nombre', 80) && textoAlta('telefono', 25) && textoAlta('parentesco', 60) && textoAlta('centro', 120)
+        && otrosValoresValidos();
+      allow update: if soy(uid)
+        && cambiados().hasOnly(camposPerfil())
+        && (!('rol' in cambiados()) || request.resource.data.rol == 'cuidador')
+        && textoSiCambia('nombre', 80) && textoSiCambia('telefono', 25) && textoSiCambia('parentesco', 60)
+        && textoSiCambia('centro', 120)
+        && otrosValoresValidos();
+      allow delete: if false;
+
+      // Historial de accesos: se añade con la hora del servidor y no se puede alterar
+      match /accesos/{accesoId} {
+        allow read: if soy(uid);
+        allow create: if soy(uid)
+          && request.resource.data.keys().hasOnly(['fecha', 'metodo', 'dispositivo', 'versionApp'])
+          && request.resource.data.fecha == request.time
+          && textoCorto(request.resource.data.metodo, 30);
+        allow update, delete: if false;
+      }
+    }
+
+    // ============================================================= andadores/{andadorId}
+    match /andadores/{andadorId} {
+      function d() {
+        return request.resource.data;
+      }
+
+      function soyCuidador() {
+        return autenticado() && request.auth.uid in resource.data.get('cuidadores', []);
+      }
+
+      function soyPropietario() {
+        return autenticado() && resource.data.get('propietario', '') == request.auth.uid;
+      }
+
+      function campos() {
+        return ['nombre', 'modelo', 'persona', 'actualizado', 'propietario', 'cuidadores', 'codigoVinculacion',
+                'codigoUsado', 'fechaAlta', 'estadisticas', 'estado', 'ubicacion', 'ubicacionFuente',
+                'ubicacionFecha', 'zonaSegura', 'hoy', 'ultimoEvento', 'origen', 'fotoEnStorage',
+                'firmware', 'dispositivo'];
+      }
+
+      // Persona mayor: listas dentro del documento (contactos, alergias, enfermedades, medicación)
+      function personaValida() {
+        let p = d().get('persona', {});
+        return p is map
+          && textoCorto(p.get('nombre', ''), 80)
+          && p.get('edad', 0) is int && p.get('edad', 0) >= 0 && p.get('edad', 0) <= 120
+          && textoCorto(p.get('sexo', ''), 20)
+          && textoCorto(p.get('nivelDependencia', ''), 60)
+          && textoCorto(p.get('grupoSanguineo', ''), 15)
+          && textoCorto(p.get('notasMedicas', ''), 2000)
+          && p.get('contactos', []) is list && p.get('contactos', []).size() <= 10
+          && p.get('alergias', []) is list && p.get('alergias', []).size() <= 30
+          && p.get('enfermedades', []) is list && p.get('enfermedades', []).size() <= 30
+          && p.get('medicacion', []) is list && p.get('medicacion', []).size() <= 30;
+      }
+
+      function zonaValida() {
+        let z = d().get('zonaSegura', {'radio': 300});
+        return z is map && z.get('radio', 300) is number && z.get('radio', 300) >= 20 && z.get('radio', 300) <= 5000;
+      }
+
+      function codigoValido() {
+        return d().codigoVinculacion is string && d().codigoVinculacion.size() >= 4 && d().codigoVinculacion.size() <= 12;
+      }
+
+      // ---- LECTURA
+      // get: los cuidadores. Además cualquiera puede comprobar que un ID está LIBRE (documento
+      // inexistente) antes de dar de alta un andador leído con el QR.
+      allow get: if autenticado() && (resource == null || soyCuidador());
+      // list: solo consultas con where("cuidadores", "array-contains", miUid)
+      allow list: if autenticado() && request.auth.uid in resource.data.cuidadores;
+
+      // ---- ALTA: quien lo crea es el propietario y el único cuidador
+      allow create: if autenticado()
+        && d().keys().hasOnly(campos())
+        && d().propietario == request.auth.uid
+        && d().cuidadores == [request.auth.uid]
+        && textoCorto(d().nombre, 80) && d().nombre.size() > 0
+        && codigoValido()
+        && personaValida()
+        && zonaValida();
+
+      // ---- MODIFICACIONES (cada caso de uso tiene su condición)
+      allow update: if cambiados().hasOnly(campos()) && (
+           // 1) Un cuidador edita la persona, sus contactos y ficha, la zona segura o actualiza
+           //    la ubicación desde su móvil. No puede tocar los datos de los sensores.
+           (soyCuidador()
+              && noCambia(['propietario', 'cuidadores', 'codigoVinculacion', 'codigoUsado', 'estado',
+                           'estadisticas', 'hoy', 'ultimoEvento', 'fechaAlta', 'origen'])
+              && (!('nombre' in cambiados()) || textoCorto(d().nombre, 80))
+              && (!('persona' in cambiados()) || personaValida())
+              && (!('zonaSegura' in cambiados()) || zonaValida()))
+
+           // 2) El propietario genera un código nuevo (invalida los QR antiguos) o gestiona la lista
+        || (soyPropietario()
+              && soloCambia(['codigoVinculacion', 'cuidadores', 'actualizado'])
+              && codigoValido()
+              && request.auth.uid in d().cuidadores)
+
+           // 3) Un cuidador se DESVINCULA: solo puede quitarse a sí mismo
+        || (soyCuidador()
+              && soloCambia(['cuidadores'])
+              && d().cuidadores.toSet() == resource.data.cuidadores.toSet().difference([request.auth.uid].toSet()))
+
+           // 4) Otro usuario se UNE con el QR: debe conocer el código y solo se añade a sí mismo
+        || (autenticado() && !soyCuidador()
+              && soloCambia(['cuidadores', 'codigoUsado'])
+              && d().codigoUsado == resource.data.codigoVinculacion + ':' + request.auth.uid
+              && d().cuidadores.toSet() == resource.data.get('cuidadores', []).toSet().union([request.auth.uid].toSet()))
+
+           // 5) Andador sin dueño (lo creó la Raspberry Pi): el primer cuidador lo reclama
+        || (soyCuidador()
+              && resource.data.get('propietario', '') == ''
+              && d().propietario == request.auth.uid
+              && noCambia(['cuidadores', 'codigoVinculacion', 'estado', 'estadisticas', 'hoy', 'ultimoEvento'])
+              && (!('persona' in cambiados()) || personaValida()))
+
+           // 6) Datos de demostración: su cuidador puede volver a generarlos
+        || (soyCuidador()
+              && resource.data.get('origen', '') == 'demo' && d().get('origen', '') == 'demo'
+              && d().cuidadores == resource.data.cuidadores
+              && d().propietario == resource.data.propietario)
+      );
+
+      // ---- BAJA: el propietario (o cualquier cuidador si el andador no tiene dueño)
+      allow delete: if soyPropietario() || (soyCuidador() && resource.data.get('propietario', '') == '');
+
+      // ------------------------------------------------------- eventos (avisos)
+      match /eventos/{eventoId} {
+        function e() {
+          return request.resource.data;
+        }
+
+        // Cuidadores del andador (consulta de la subcolección) o los que figuran en el aviso
+        allow read: if esCuidadorDe(andadorId)
+          || (autenticado() && request.auth.uid in resource.data.get('cuidadores', []));
+
+        // La app solo crea NOTAS del cuidador (y los datos de demostración). El resto de
+        // avisos los crea la Raspberry Pi con el SDK de administración.
+        allow create: if esCuidadorDe(andadorId)
+          && e().andadorId == andadorId
+          && e().cuidadores is list
+          && e().cuidadores.hasOnly(andador(andadorId).data.cuidadores)
+          && request.auth.uid in e().cuidadores
+          && e().tipo in ['NOTA', 'CAIDA', 'SOS', 'OBSTACULO', 'TEMPERATURA', 'BATERIA', 'ZONA', 'CONEXION', 'INACTIVIDAD', 'INFO']
+          && e().gravedad in ['LEVE', 'MODERADA', 'GRAVE', 'INFO']
+          && textoCorto(e().titulo, 120)
+          && textoCorto(e().get('descripcion', ''), 1000)
+          && (e().tipo == 'NOTA' || e().get('origen', '') == 'demo');
+
+        allow update: if
+             // Marcar como leído / atendido: solo esos campos y firmando con el propio uid
+             (autenticado() && request.auth.uid in resource.data.get('cuidadores', [])
+              && soloCambia(['leido', 'atendido', 'atendidoPor', 'atendidoPorUid', 'atendidoEn'])
+              && e().leido is bool
+              && e().get('atendido', false) is bool
+              && (!('atendidoPorUid' in cambiados()) || e().atendidoPorUid == request.auth.uid)
+              && (!('atendidoEn' in cambiados()) || e().atendidoEn == request.time))
+             // Sincronizar los cuidadores del aviso con los del andador (alta / baja de cuidadores)
+          || (esCuidadorDe(andadorId)
+              && soloCambia(['cuidadores'])
+              && e().cuidadores.hasOnly(andador(andadorId).data.cuidadores));
+
+        allow delete: if esPropietarioDe(andadorId)
+          || (esCuidadorDe(andadorId) && andador(andadorId).data.get('propietario', '') == '');
+      }
+
+      // ------------------------------------------- diario y lecturas (estadísticas, recorrido)
+      match /diario/{dia} {
+        allow read: if esCuidadorDe(andadorId);
+        allow create, update: if esCuidadorDe(andadorId) && request.resource.data.get('origen', '') == 'demo';
+        allow delete: if esPropietarioDe(andadorId);
+      }
+
+      match /lecturas/{lecturaId} {
+        allow read: if esCuidadorDe(andadorId);
+        allow create: if esCuidadorDe(andadorId) && request.resource.data.get('origen', '') == 'demo';
+        allow update: if false;
+        allow delete: if esPropietarioDe(andadorId);
+      }
+
+      // ------------------------------------------------------------- historial médico
+      match /historialMedico/{registroId} {
+        function r() {
+          return request.resource.data;
+        }
+
+        allow read: if esCuidadorDe(andadorId);
+        allow create: if esCuidadorDe(andadorId)
+          && r().creadoPor == request.auth.uid
+          && r().tipo in ['CONSULTA', 'INFORME', 'MEDICACION', 'ANALITICA', 'ALERGIA', 'VACUNA', 'OTRO']
+          && textoCorto(r().titulo, 120) && r().titulo.size() > 0
+          && textoCorto(r().get('descripcion', ''), 4000)
+          && textoCorto(r().get('profesional', ''), 120)
+          && r().fecha is timestamp;
+        allow update: if esCuidadorDe(andadorId) && r().creadoPor == resource.data.creadoPor;
+        allow delete: if esCuidadorDe(andadorId);
+      }
+    }
+
+    // ============================================ consulta de GRUPO de colecciones "eventos"
+    // Pantalla de todas las notificaciones, contador del banner y servicio de vigilancia:
+    // la consulta siempre lleva where("cuidadores", "array-contains", miUid).
+    match /{ruta=**}/eventos/{eventoId} {
+      allow read: if autenticado() && request.auth.uid in resource.data.cuidadores;
+    }
+  }
+}

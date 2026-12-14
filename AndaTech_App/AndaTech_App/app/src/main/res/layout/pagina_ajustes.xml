@@ -1,0 +1,203 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- AJUSTES: modo día / noche (manual o automático con el SENSOR DE LUZ), conexión MQTT,
+     vigilancia en segundo plano (servicio) y datos de demostración -->
+<androidx.coordinatorlayout.widget.CoordinatorLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools"
+    android:id="@+id/raizAjustes"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:background="@color/fondo_app"
+    tools:context=".AjustesActivity">
+
+    <com.google.android.material.appbar.AppBarLayout
+        android:id="@+id/appBar"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:background="@color/barra_superior"
+        app:elevation="0dp">
+
+        <include layout="@layout/barra_superior" />
+    </com.google.android.material.appbar.AppBarLayout>
+
+    <androidx.core.widget.NestedScrollView
+        android:layout_width="match_parent"
+        android:layout_height="match_parent"
+        android:clipToPadding="false"
+        android:paddingBottom="32dp"
+        app:layout_behavior="@string/appbar_scrolling_view_behavior">
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:orientation="vertical">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:background="@drawable/fondo_cabecera_redondeada"
+                android:orientation="vertical"
+                android:paddingStart="20dp"
+                android:paddingTop="6dp"
+                android:paddingEnd="20dp"
+                android:paddingBottom="22dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ajustes"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Titular"
+                    android:textColor="@color/blanco" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/ajustes_texto"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                    android:textColor="@color/azul_cielo" />
+            </LinearLayout>
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="@dimen/margen_pantalla">
+
+                <!-- ===== Apariencia ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/apariencia"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_modo_noche"
+                            app:drawableTint="@color/primario" />
+
+                        <RadioGroup
+                            android:id="@+id/grupoTema"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp">
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/temaAuto"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tema_auto" />
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/temaClaro"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tema_claro" />
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/temaOscuro"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tema_oscuro" />
+
+                            <com.google.android.material.radiobutton.MaterialRadioButton
+                                android:id="@+id/temaSistema"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:text="@string/tema_sistema" />
+                        </RadioGroup>
+
+                        <TextView
+                            android:id="@+id/luxAjustes"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:background="@drawable/fondo_redondeado"
+                            android:backgroundTint="@color/superficie_alta"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:padding="10dp"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_luz"
+                            app:drawableTint="@color/moderada_acento" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="6dp"
+                            android:text="@string/tema_auto_explicacion"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <!-- ===== Vigilancia y notificaciones ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/vigilancia"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_alerta_activa"
+                            app:drawableTint="@color/primario" />
+
+                        <include
+                            android:id="@+id/filaVigilancia"
+                            layout="@layout/fila_interruptor" />
+
+                        <TextView
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:text="@string/vigilancia_texto"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario" />
+
+                        <com.google.android.material.button.MaterialButton
+                            android:id="@+id/btnNotifSistema"
+                            style="@style/AndaTech.Boton.Texto"
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="4dp"
+                            android:text="@string/ajustes_notificaciones_sistema"
+                            app:icon="@drawable/ic_ajustes" />
+
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
+                <TextView
+                    android:id="@+id/versionAjustes"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="18dp"
+                    android:gravity="center"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/texto_terciario" />
+            </LinearLayout>
+        </LinearLayout>
+    </androidx.core.widget.NestedScrollView>
+</androidx.coordinatorlayout.widget.CoordinatorLayout>

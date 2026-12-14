@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="foto_persona">Foto de la persona</string>
+    <string name="foto_caida">Foto tomada al detectar la caída</string>
+    <string name="foto_caida_texto">Foto tomada automáticamente por el andador al detectar la caída</string>
+    <string name="datos_del_sensor">Datos del sensor</string>
+    <string name="ver_en_mapa">Ver en el mapa</string>
+    <string name="como_llegar">Cómo llegar</string>
+    <string name="marcar_no_leido">Marcar como no leído</string>
+    <string name="marcar_leido">Marcar como leído</string>
+    <string name="atendido">Atendido</string>
+    <string name="pendiente">Pendiente</string>
+    <string name="andador_x">Andador: %1$s</string>
+    <string name="atendido_por">Atendido por %1$s</string>
+    <string name="llamar_a">Llamar a %1$s</string>
+    <string name="dato_pico">Pico de aceleración</string>
+    <string name="dato_fuerza">Fuerza estimada del impacto</string>
+    <string name="dato_inclinacion">Inclinación</string>
+    <string name="dato_temperatura">Temperatura</string>
+    <string name="dato_humedad">Humedad</string>
+    <string name="dato_bateria">Batería</string>
+    <string name="dato_distancia">Distancia al obstáculo</string>
+    <string name="dato_lux">Luz ambiente</string>
+    <string name="dato_distancia_zona">Distancia a la zona segura</string>
+    <string name="dato_minutos">Minutos sin movimiento</string>
+    <string name="dato_dispositivo">Dispositivo</string>
+</resources>

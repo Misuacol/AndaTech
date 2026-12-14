@@ -1,0 +1,235 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Pestaña ESTADÍSTICAS: tiempo andado y caídas por gravedad (7 / 30 días) a partir de la
+     subcolección "diario" y de una consulta de agregación count() en Firestore -->
+<androidx.core.widget.NestedScrollView xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="match_parent"
+    android:clipToPadding="false"
+    android:paddingBottom="96dp">
+
+    <LinearLayout
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:orientation="vertical"
+        android:padding="@dimen/margen_pantalla">
+
+        <com.google.android.material.button.MaterialButtonToggleGroup
+            android:id="@+id/periodoEstadisticas"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            app:checkedButton="@+id/btn7Dias"
+            app:selectionRequired="true"
+            app:singleSelection="true">
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn7Dias"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ultimos_7_dias" />
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/btn30Dias"
+                style="@style/Widget.Material3.Button.OutlinedButton"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1"
+                android:text="@string/ultimos_30_dias" />
+        </com.google.android.material.button.MaterialButtonToggleGroup>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/kpiTiempo"
+                layout="@layout/vista_kpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/kpiMedia"
+                layout="@layout/vista_kpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/separacion"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <LinearLayout
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion"
+            android:baselineAligned="false"
+            android:orientation="horizontal">
+
+            <include
+                android:id="@+id/kpiCaidas"
+                layout="@layout/vista_kpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_weight="1" />
+
+            <include
+                android:id="@+id/kpiDiaActivo"
+                layout="@layout/vista_kpi"
+                android:layout_width="0dp"
+                android:layout_height="wrap_content"
+                android:layout_marginStart="@dimen/separacion"
+                android:layout_weight="1" />
+        </LinearLayout>
+
+        <!-- Tiempo andando por día -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AndaTech.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/grafico_tiempo"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                    android:textColor="@color/texto_principal" />
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/minutos_por_dia"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/texto_secundario" />
+
+                <com.example.andatech.ui.vistas.GraficoBarrasView
+                    android:id="@+id/graficoTiempo"
+                    android:layout_width="match_parent"
+                    android:layout_height="190dp"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Caídas por día y gravedad -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AndaTech.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/grafico_caidas"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                    android:textColor="@color/texto_principal" />
+
+                <include
+                    layout="@layout/vista_leyenda"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="6dp" />
+
+                <com.example.andatech.ui.vistas.GraficoBarrasView
+                    android:id="@+id/graficoCaidas"
+                    android:layout_width="match_parent"
+                    android:layout_height="190dp"
+                    android:layout_marginTop="10dp" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+
+        <!-- Histórico total -->
+        <com.google.android.material.card.MaterialCardView
+            style="@style/AndaTech.Card"
+            android:layout_width="match_parent"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="@dimen/separacion">
+
+            <LinearLayout
+                android:layout_width="match_parent"
+                android:layout_height="wrap_content"
+                android:orientation="vertical"
+                android:padding="16dp">
+
+                <TextView
+                    android:layout_width="wrap_content"
+                    android:layout_height="wrap_content"
+                    android:text="@string/historico_caidas"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                    android:textColor="@color/texto_principal" />
+
+                <LinearLayout
+                    android:id="@+id/barraProporcion"
+                    android:layout_width="match_parent"
+                    android:layout_height="14dp"
+                    android:layout_marginTop="12dp"
+                    android:orientation="horizontal">
+
+                    <View
+                        android:id="@+id/proporcionLeve"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_weight="1"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/leve_acento" />
+
+                    <View
+                        android:id="@+id/proporcionModerada"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/moderada_acento" />
+
+                    <View
+                        android:id="@+id/proporcionGrave"
+                        android:layout_width="0dp"
+                        android:layout_height="match_parent"
+                        android:layout_marginStart="2dp"
+                        android:layout_weight="1"
+                        android:background="@drawable/fondo_redondeado"
+                        android:backgroundTint="@color/grave_acento" />
+                </LinearLayout>
+
+                <LinearLayout
+                    android:id="@+id/filasHistorico"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="8dp"
+                    android:orientation="vertical" />
+
+                <TextView
+                    android:id="@+id/textoAgregacion"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="10dp"
+                    android:background="@drawable/fondo_redondeado"
+                    android:backgroundTint="@color/info_fondo"
+                    android:drawablePadding="8dp"
+                    android:gravity="center_vertical"
+                    android:padding="10dp"
+                    android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                    android:textColor="@color/info_texto"
+                    app:drawableStartCompat="@drawable/ic_analitica"
+                    app:drawableTint="@color/info_texto" />
+            </LinearLayout>
+        </com.google.android.material.card.MaterialCardView>
+    </LinearLayout>
+</androidx.core.widget.NestedScrollView>

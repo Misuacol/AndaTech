@@ -1,0 +1,41 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Cifra resumen de la cabecera de inicio (andadores, caídas hoy, tiempo andado hoy) -->
+<LinearLayout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:layout_width="match_parent"
+    android:layout_height="wrap_content"
+    android:background="@drawable/fondo_redondeado"
+    android:backgroundTint="#26FFFFFF"
+    android:orientation="vertical"
+    android:padding="12dp">
+
+    <ImageView
+        android:id="@+id/iconoResumen"
+        android:layout_width="22dp"
+        android:layout_height="22dp"
+        android:importantForAccessibility="no"
+        app:srcCompat="@drawable/ic_andar"
+        app:tint="@color/azul_cielo" />
+
+    <TextView
+        android:id="@+id/valorResumen"
+        android:layout_width="match_parent"
+        android:layout_height="wrap_content"
+        android:layout_marginTop="6dp"
+        android:maxLines="1"
+        android:text="—"
+        android:textAppearance="@style/TextAppearance.AndaTech.Valor"
+        android:textColor="@color/blanco"
+        app:autoSizeMaxTextSize="19sp"
+        app:autoSizeMinTextSize="12sp"
+        app:autoSizeTextType="uniform" />
+
+    <TextView
+        android:id="@+id/etiquetaResumen"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:maxLines="2"
+        android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+        android:textColor="@color/blanco_roto"
+        android:textSize="11sp" />
+</LinearLayout>

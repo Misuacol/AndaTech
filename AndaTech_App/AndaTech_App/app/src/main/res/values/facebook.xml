@@ -1,0 +1,17 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Inicio de sesión con Facebook (app "AndaTech" de Meta for Developers).
+     facebook_application_id y facebook_login_protocol_scheme sustituyen a los "CHANGE-ME" de
+     FirebaseUI (su manifiesto declara el App ID); el Client token lo declara AndroidManifest.xml.
+     El App ID y el Client token no son secretos: van dentro de la app. La clave secreta de la app
+     (App secret) solo está en Firebase → Authentication → Facebook. -->
+<resources>
+    <string name="facebook_application_id" translatable="false">1877228930080845</string>
+    <!-- "fb" + App ID -->
+    <string name="facebook_login_protocol_scheme" translatable="false">fb1877228930080845</string>
+    <string name="facebook_client_token" translatable="false">2f6f93a2fafb8d3d1130cd2e3db6fbe8</string>
+
+    <!-- Icono: el logotipo oficial que trae el propio SDK de Facebook (el de su botón de inicio de
+         sesión). Es de una sola pieza con la "f" recortada, así que se puede teñir de cualquier color. -->
+    <item name="ic_facebook" type="drawable">@drawable/com_facebook_button_icon</item>
+    <color name="facebook_azul">#1877F2</color>
+</resources>

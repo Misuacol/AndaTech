@@ -1,0 +1,48 @@
+rules_version = '2';
+
+// =====================================================================================
+//  REGLAS DE FIREBASE STORAGE · AndaTech
+//   usuarios/{uid}/...              foto de perfil del cuidador (solo él la cambia)
+//   andadores/{id}/persona_*.jpg    foto de la persona mayor
+//   andadores/{id}/historial/...    documentos del historial médico (PDF o imagen)
+//   caidas/{id}/...                 fotos de las caídas (las sube la Raspberry Pi con el SDK
+//                                   de administración, que no pasa por estas reglas)
+//  Las imágenes se muestran con su URL de descarga (con token), que no depende de estas reglas.
+// =====================================================================================
+service firebase.storage {
+  match /b/{bucket}/o {
+    function autenticado() {
+      return request.auth != null;
+    }
+
+    function imagen(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024
+        && request.resource.contentType.matches('image/.*');
+    }
+
+    function documento(maxMb) {
+      return request.resource.size < maxMb * 1024 * 1024
+        && (request.resource.contentType.matches('image/.*') || request.resource.contentType == 'application/pdf');
+    }
+
+    match /usuarios/{uid}/{archivo} {
+      allow read: if autenticado();
+      allow write: if autenticado() && request.auth.uid == uid && imagen(5);
+    }
+
+    match /andadores/{andadorId}/historial/{archivo} {
+      allow read: if autenticado();
+      allow write: if autenticado() && documento(10);
+    }
+
+    match /andadores/{andadorId}/{archivo} {
+      allow read: if autenticado();
+      allow write: if autenticado() && imagen(5);
+    }
+
+    match /caidas/{andadorId}/{archivo} {
+      allow read: if autenticado();
+      allow write: if false;
+    }
+  }
+}

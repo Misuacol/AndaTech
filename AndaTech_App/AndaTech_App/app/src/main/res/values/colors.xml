@@ -1,0 +1,81 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Paleta AndaTech · MODO CLARO (día). Los mismos nombres existen en values-night/colors.xml
+     con los valores del modo oscuro: las vistas solo usan nombres semánticos. -->
+<resources>
+    <!-- Identidad de marca (iguales en los dos modos) -->
+    <color name="azul_noche">#071134</color>
+    <color name="azul_tinta">#0C1840</color>
+    <color name="azul_marca">#1F4FBF</color>
+    <color name="azul_cielo">#7AB0EE</color>
+    <color name="lila">#A78BFA</color>
+    <color name="blanco_roto">#FAFAF8</color>
+    <color name="blanco">#FFFFFF</color>
+    <color name="negro">#000000</color>
+    <color name="transparente">#00000000</color>
+    <color name="sombra_mapa">#33071134</color>
+
+    <!-- Banner superior (Toolbar) y splash: azul noche en los dos modos -->
+    <color name="barra_superior">#071134</color>
+    <color name="sobre_barra_superior">#FFFFFF</color>
+
+    <!-- Superficies y texto -->
+    <color name="fondo_app">#F2F5FC</color>
+    <color name="superficie">#FFFFFF</color>
+    <color name="superficie_alta">#E8EEFA</color>
+    <color name="superficie_maxima">#DCE4F5</color>
+    <color name="borde_suave">#D3DBEC</color>
+    <color name="texto_principal">#071134</color>
+    <color name="texto_secundario">#56627C</color>
+    <color name="texto_terciario">#7C879F</color>
+
+    <!-- Roles de color de Material 3 -->
+    <color name="primario">#1F4FBF</color>
+    <color name="sobre_primario">#FFFFFF</color>
+    <color name="contenedor_primario">#DCE6FF</color>
+    <color name="sobre_contenedor_primario">#0B2A75</color>
+    <color name="acento">#6D4ED8</color>
+    <color name="sobre_acento">#FFFFFF</color>
+    <color name="contenedor_acento">#EBE4FF</color>
+    <color name="sobre_contenedor_acento">#2C1A73</color>
+    <color name="error">#C62828</color>
+
+    <!-- Estado del andador -->
+    <color name="estado_ok">#1E9E5A</color>
+    <color name="estado_aviso">#F07C12</color>
+    <color name="estado_alerta">#E03131</color>
+    <color name="estado_desconectado">#8A94A8</color>
+
+    <!-- GRAVEDAD de los avisos: tres familias de color muy separadas (amarillo, naranja, rojo)
+         + icono + texto, para que nunca dependa solo del color. -->
+    <color name="leve_fondo">#FFF5CC</color>
+    <color name="leve_texto">#6E5100</color>
+    <color name="leve_acento">#F2B705</color>
+    <color name="moderada_fondo">#FFE6D2</color>
+    <color name="moderada_texto">#8A3B00</color>
+    <color name="moderada_acento">#F07C12</color>
+    <color name="grave_fondo">#FDE0E0</color>
+    <color name="grave_texto">#9E1218</color>
+    <color name="grave_acento">#E03131</color>
+    <color name="info_fondo">#E1EAFD</color>
+    <color name="info_texto">#1A3F9C</color>
+    <color name="info_acento">#1F4FBF</color>
+    <color name="ok_fondo">#DDF5E8</color>
+    <color name="ok_texto">#0F5C35</color>
+    <color name="ok_acento">#1E9E5A</color>
+
+    <!-- Gráficas -->
+    <color name="grafico_barra">#1F4FBF</color>
+    <color name="grafico_rejilla">#E1E7F2</color>
+    <color name="grafico_texto">#56627C</color>
+
+    <!-- Compatibilidad con layouts antiguos del Sprint 2 -->
+    <color name="fondo_tarjeta">#FFFFFF</color>
+    <color name="color_azul">#1F4FBF</color>
+    <color name="texto_boton">#FFFFFF</color>
+    <color name="borde_google">#8A94A8</color>
+    <color name="texto_enlace">#1F4FBF</color>
+    <color name="borde_banner">#33FFFFFF</color>
+    <color name="pastilla_banner">#1FFFFFFF</color>
+    <color name="zona_relleno">#332F6FED</color>
+    <color name="zona_relleno_fuera">#33E03131</color>
+</resources>

@@ -1,0 +1,19 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <dimen name="margen_pantalla">16dp</dimen>
+    <dimen name="margen_grande">24dp</dimen>
+    <dimen name="separacion">12dp</dimen>
+    <dimen name="separacion_pequena">8dp</dimen>
+    <dimen name="radio_tarjeta">20dp</dimen>
+    <dimen name="radio_pequeno">12dp</dimen>
+    <dimen name="historia_foto">68dp</dimen>
+    <dimen name="historia_ancho">88dp</dimen>
+    <dimen name="avatar_grande">104dp</dimen>
+    <dimen name="avatar_mediano">48dp</dimen>
+    <dimen name="avatar_pequeno">40dp</dimen>
+    <dimen name="alto_mapa_inicio">260dp</dimen>
+    <dimen name="alto_toolbar_detalle">300dp</dimen>
+    <dimen name="franja_gravedad">6dp</dimen>
+    <dimen name="logo_toolbar_ancho">118dp</dimen>
+    <dimen name="logo_toolbar_alto">22dp</dimen>
+</resources>

@@ -1,0 +1,51 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="bienvenido">Bienvenido</string>
+    <string name="inicia_sesion_cuidador">Inicia sesión para cuidar de los tuyos</string>
+    <string name="correo_electronico">Correo electrónico</string>
+    <string name="contrasena">Contraseña</string>
+    <string name="olvidaste_contrasena">¿Olvidaste tu contraseña?</string>
+    <string name="iniciar_sesion">Iniciar sesión</string>
+    <string name="o_continua_con">o continúa con</string>
+    <string name="continuar_google">Continuar con Google</string>
+    <string name="continuar_facebook">Continuar con Facebook</string>
+    <string name="error_facebook">No se ha podido entrar con Facebook: %1$s</string>
+    <string name="facebook_cuenta_existente_titulo">Ese correo ya tiene cuenta</string>
+    <string name="facebook_cuenta_existente">El correo de tu Facebook (%1$s) ya está registrado en AndaTech con correo y contraseña o con Google. Entra ahora de esa forma y uniremos Facebook a tu cuenta: la próxima vez podrás usar cualquiera de los dos.</string>
+    <string name="facebook_vinculado">Facebook unido a tu cuenta</string>
+    <string name="facebook_no_vinculado">No se ha podido unir Facebook a tu cuenta</string>
+    <string name="no_tienes_cuenta">¿No tienes cuenta? Regístrate</string>
+    <string name="ya_tienes_cuenta">¿Ya tienes cuenta? Inicia sesión</string>
+    <string name="crear_cuenta">Crear cuenta</string>
+    <string name="registro_subtitulo">Regístrate como cuidador o familiar</string>
+    <string name="nombre_completo">Nombre y apellidos</string>
+    <string name="soy">Soy…</string>
+    <string name="minimo_6">Mínimo 6 caracteres</string>
+    <string name="recuperar_contrasena">Recuperar contraseña</string>
+    <string name="recuperar_contrasena_texto">Introduce tu correo y te enviaremos un enlace para crear una contraseña nueva.</string>
+    <string name="enviar">Enviar</string>
+    <string name="correo_no_valido">Introduce un correo válido</string>
+    <string name="correo_recuperacion_enviado">Correo enviado. Revisa tu bandeja de entrada o el spam.</string>
+    <string name="correo_recuperacion_error">No se pudo enviar el correo. Comprueba que la cuenta existe.</string>
+    <string name="verifica_correo">Debes verificar tu correo. Te hemos enviado un enlace de verificación.</string>
+    <string name="introduce_correo_contrasena">Introduce el correo y la contraseña</string>
+    <string name="credenciales_incorrectas">Correo o contraseña incorrectos</string>
+    <string name="cancelado">Cancelado</string>
+    <string name="error_proveedor">Error del proveedor de inicio de sesión</string>
+    <string name="error_desarrollador">No se ha podido iniciar sesión con Google. Inténtalo de nuevo más tarde.</string>
+    <string name="error_autentificacion">Error de autentificación</string>
+    <string name="rellena_campos">Rellena todos los campos obligatorios</string>
+    <string name="contrasena_corta">La contraseña debe tener al menos 6 caracteres</string>
+    <string name="no_se_pudo_crear">No se pudo crear la cuenta: %1$s</string>
+    <string name="cuenta_creada">Cuenta creada. Revisa tu correo para verificarla y después inicia sesión.</string>
+    <string name="cuenta_creada_sin_correo">La cuenta se creó, pero no se pudo enviar el correo de verificación.</string>
+    <string-array name="parentescos">
+        <item>Hija / hijo</item>
+        <item>Nieta / nieto</item>
+        <item>Pareja</item>
+        <item>Hermana / hermano</item>
+        <item>Cuidador profesional</item>
+        <item>Personal de residencia</item>
+        <item>Otro familiar</item>
+    </string-array>
+</resources>

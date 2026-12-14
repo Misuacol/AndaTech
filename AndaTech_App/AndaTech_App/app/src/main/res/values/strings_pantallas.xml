@@ -1,0 +1,457 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Textos de las pantallas (detalle del andador, formulario, notificaciones,
+     perfil, ajustes, acerca de y diagnóstico técnico) -->
+<resources>
+    <!-- ===== Comunes ===== -->
+    <string name="guion">—</string>
+    <string name="nombre">Nombre</string>
+    <string name="edad">Edad</string>
+    <string name="anios">años</string>
+    <string name="edad_anios">%1$d años</string>
+    <string name="sexo">Sexo</string>
+    <string name="mujer">Mujer</string>
+    <string name="hombre">Hombre</string>
+    <string name="otro">Otro</string>
+    <string name="telefono">Teléfono</string>
+    <string name="relacion">Relación</string>
+    <string name="parentesco">Parentesco</string>
+    <string name="titulo">Título</string>
+    <string name="tipo">Tipo</string>
+    <string name="fecha">Fecha</string>
+    <string name="fechas">Fechas</string>
+    <string name="descripcion">Descripción</string>
+    <string name="modelo">Modelo</string>
+    <string name="dispositivo">Dispositivo</string>
+    <string name="gravedad">Gravedad</string>
+    <string name="orden">Orden</string>
+    <string name="quitar">Quitar</string>
+    <string name="limpiar">Limpiar</string>
+    <string name="aplicar">Aplicar</string>
+    <string name="deshacer">Deshacer</string>
+    <string name="gestionar">Gestionar</string>
+    <string name="leidos">Leídos</string>
+    <string name="nota">Nota</string>
+    <string name="camara">Cámara</string>
+    <string name="galeria">Galería</string>
+    <string name="cambiar_foto">Cambiar foto</string>
+    <string name="campo_obligatorio">Campo obligatorio</string>
+    <string name="version_x">Versión %1$s</string>
+    <string name="codigo_qr">Código QR del andador</string>
+    <string name="separadas_comas">Separadas por comas</string>
+    <string name="ninguna">Ninguna registrada</string>
+    <string name="sin_leer">Sin leer</string>
+    <string name="accesos">Accesos</string>
+    <string name="cuenta_x">%1$s\n%2$d</string>
+
+    <!-- ===== Detalle del andador ===== -->
+    <string name="pestana_resumen">Resumen</string>
+    <string name="pestana_avisos">Avisos</string>
+    <string name="pestana_estadisticas">Estadísticas</string>
+    <string name="pestana_ubicacion">Ubicación</string>
+    <string name="pestana_ficha">Ficha médica</string>
+    <string name="visto_hace">Visto %1$s</string>
+    <string name="hoy_resumen">Hoy: %1$s · %2$d caídas</string>
+    <string name="desvincular">Desvincular</string>
+    <string name="desvincular_texto">Dejarás de recibir los avisos de %1$s. Los demás cuidadores lo seguirán viendo.</string>
+    <string name="eliminar_andador">Eliminar andador</string>
+    <string name="eliminar_andador_texto">Se borrarán el andador de %1$s y todo su historial (avisos, estadísticas, recorrido y ficha médica). Esta acción no se puede deshacer.</string>
+    <string name="andador_eliminado">Andador eliminado</string>
+    <string name="andador_ya_no_existe">Este andador ya no existe o ya no tienes acceso a él</string>
+    <string name="editar_andador">Editar andador</string>
+    <string name="hacer_sonar">Hacer sonar (localizar)</string>
+    <string name="encender_luz">Encender la luz</string>
+    <string name="apagar_luz">Apagar la luz</string>
+    <string name="enviar_recordatorio">Enviar un recordatorio</string>
+    <string name="recordatorio_explicacion">El mensaje aparecerá en la pantalla del andador con un aviso sonoro.</string>
+    <string name="recordatorio_por_defecto">Hora de tomar la medicación</string>
+    <string name="recordatorio_enviado">Recordatorio enviado</string>
+    <string name="compartir_qr">Código QR para vincular</string>
+    <string name="qr_explicacion">Otro cuidador puede escanear este código desde «Añadir andador» para recibir también los avisos.</string>
+    <string name="qr_compartir_texto">Vincula el andador de %1$s en AndaTech: ID %2$s · código %3$s</string>
+    <string name="id_andador_x">ID: %1$s</string>
+    <string name="orden_sonar_enviada">Orden enviada: el andador va a sonar</string>
+    <string name="orden_luz_on_enviada">Orden enviada: encender la luz</string>
+    <string name="orden_luz_off_enviada">Orden enviada: apagar la luz</string>
+    <string name="orden_enviada_x">Enviando al andador…</string>
+    <string name="ack_recibido">✓ El andador lo ha recibido (%1$s)</string>
+    <string name="ack_rechazado">✗ El andador no ha podido recibir la orden (%1$s). Inténtalo de nuevo.</string>
+    <string name="mqtt_no_conectado">No se ha podido contactar con el andador. Comprueba tu conexión a Internet e inténtalo de nuevo.</string>
+
+    <!-- Resumen -->
+    <string name="estado_andador">Estado del andador</string>
+    <string name="fuente_firestore">Últimos datos</string>
+    <string name="fuente_mqtt">En directo</string>
+    <string name="sensor_luz">Luz</string>
+    <string name="sensor_obstaculo">Obstáculo</string>
+    <string name="encendida">Encendida</string>
+    <string name="apagada">Apagada</string>
+    <string name="de_noche">de noche</string>
+    <string name="de_dia">de día</string>
+    <string name="andando_ahora">Andando ahora mismo</string>
+    <string name="en_reposo">En reposo</string>
+    <string name="movimiento_desconocido">Sin datos de movimiento</string>
+    <string name="sin_datos_andador">El andador todavía no ha enviado datos</string>
+    <string name="datos_recibidos_hace">Datos recibidos %1$s</string>
+    <string name="ultima_conexion_hace">Última conexión %1$s</string>
+    <string name="actividad_hoy">Actividad de hoy</string>
+    <string name="objetivo_diario">de %1$s (objetivo diario)</string>
+    <string name="caidas_hoy_x">%1$d caídas hoy</string>
+    <string name="caidas_total_x">%1$d en total</string>
+    <string name="ultimo_aviso">ÚLTIMO AVISO</string>
+    <string name="control_remoto">Control a distancia</string>
+    <string name="control_remoto_texto">Haz sonar el andador para encontrarlo, enciende o apaga su luz o envíale un recordatorio.</string>
+    <string name="sonar">Sonar</string>
+    <string name="luz">Luz</string>
+    <string name="recordar">Recordar</string>
+    <string name="datos_persona">Persona mayor</string>
+    <string name="nivel_dependencia">Nivel de dependencia</string>
+    <string name="grupo_sanguineo">Grupo sanguíneo</string>
+    <string name="alergias">Alergias</string>
+    <string name="enfermedades">Enfermedades</string>
+    <string name="medicacion">Medicación</string>
+    <string name="notas_medicas">Notas médicas</string>
+    <string name="contactos_emergencia">Contactos de emergencia</string>
+    <string name="contacto_principal">Contacto principal</string>
+    <string name="sin_contactos">Sin contactos de emergencia. Pulsa Gestionar para añadirlos.</string>
+    <string name="sms_predefinido">Hola %1$s, te escribo desde AndaTech sobre %2$s.</string>
+    <string name="compartir_cuidador">Compartir con otro cuidador</string>
+    <string name="nuevo_codigo">Nuevo código</string>
+
+    <!-- Avisos -->
+    <string name="filtro_caidas">Caídas</string>
+    <string name="filtro_todas">Todas</string>
+    <string name="marcados_leidos_x">%1$d avisos marcados como leídos</string>
+    <string name="marcado_leido">Marcado como leído</string>
+    <string name="marcado_no_leido">Marcado como no leído</string>
+    <string name="anadir_nota">Añadir nota</string>
+    <string name="anadir_nota_texto">La nota se guardará en el historial de avisos de este andador y la verán todos sus cuidadores.</string>
+    <string name="sin_avisos">Sin avisos</string>
+    <string name="sin_avisos_texto">Cuando el andador detecte algo, aparecerá aquí.</string>
+    <string name="sin_avisos_filtros">Ningún aviso cumple estos filtros. Prueba a quitar alguno.</string>
+
+    <!-- Estadísticas -->
+    <string name="ultimos_7_dias">7 días</string>
+    <string name="ultimos_30_dias">30 días</string>
+    <string name="kpi_tiempo_total">Tiempo andando</string>
+    <string name="kpi_tiempo_x_dias">Andando en %1$d días</string>
+    <string name="kpi_media_diaria">Media diaria</string>
+    <string name="kpi_caidas">Caídas</string>
+    <string name="kpi_caidas_x_dias">Caídas en %1$d días</string>
+    <string name="kpi_dia_activo">Día más activo</string>
+    <string name="kpi_dia_activo_x">Día más activo (%1$s)</string>
+    <string name="grafico_tiempo">Tiempo andando por día</string>
+    <string name="minutos_por_dia">Minutos por día</string>
+    <string name="grafico_caidas">Caídas por día y gravedad</string>
+    <string name="historico_caidas">Histórico de caídas</string>
+    <string name="caidas_leves">Caídas leves</string>
+    <string name="caidas_moderadas">Caídas moderadas</string>
+    <string name="caidas_graves">Caídas graves</string>
+    <string name="pulsaciones_sos">Pulsaciones del botón SOS</string>
+    <string name="obstaculos_detectados">Obstáculos detectados</string>
+    <string name="tiempo_total_andado">Tiempo total andado</string>
+    <string name="ultima_caida">Última caída</string>
+    <string name="agregacion_texto">%1$d caídas en los últimos %2$d días</string>
+    <string name="agregacion_movil">%1$d caídas en los últimos %2$d días</string>
+    <string name="agregacion_error">Consulta de agregación no disponible: %1$s</string>
+
+    <!-- Ubicación -->
+    <string name="centrar_andador">Centrar en el andador</string>
+    <string name="mi_ubicacion">Mi ubicación</string>
+    <string name="atribucion_osm">© colaboradores de OpenStreetMap</string>
+    <string name="abrir_mapas">Abrir en Mapas</string>
+    <string name="actualizar_desde_movil">Actualizar con la ubicación de mi móvil</string>
+    <string name="ubicacion_actualizada">Ubicación del andador actualizada</string>
+    <string name="permiso_ubicacion_denegado">Sin permiso de ubicación no podemos mostrar dónde estás</string>
+    <string name="estas_a">Estás a %1$s del andador</string>
+    <string name="fuente_hace">%1$s · %2$s</string>
+    <string name="fuente_sensores">Sensores del andador</string>
+    <string name="fuente_gps">GPS del andador</string>
+    <string name="fuente_movil">Móvil del cuidador</string>
+    <string name="fuente_config">Ubicación fija del andador</string>
+    <string name="fuente_demo">Ubicación guardada</string>
+    <string name="zona_segura">Zona segura</string>
+    <string name="zona_segura_texto">Si el andador sale del círculo, te avisaremos con «Fuera de la zona segura».</string>
+    <string name="radio_zona">Radio de la zona segura</string>
+    <string name="radio_x">Radio: %1$s</string>
+    <string name="centro_zona_x">Centro: %1$s · mantén pulsado el mapa para moverlo</string>
+    <string name="centro_zona_movido">Centro de la zona segura movido. Pulsa Guardar.</string>
+    <string name="centro_en_andador">Usar el andador</string>
+    <string name="zona_sin_centro">Elige el centro: usa la ubicación del andador o mantén pulsado el mapa.</string>
+    <string name="zona_no_configurada">Zona segura sin configurar</string>
+    <string name="zona_desactivada">Zona segura desactivada</string>
+    <string name="zona_activa">Zona segura activa</string>
+    <string name="zona_guardada">Zona segura guardada</string>
+    <string name="dentro_zona">Dentro de la zona segura · a %1$s del centro</string>
+    <string name="fuera_zona">Fuera de la zona segura · %1$s fuera</string>
+    <string name="recorrido_24h">Recorrido de las últimas 24 h</string>
+    <string name="recorrido_texto">%1$d posiciones · %2$s recorridos</string>
+    <string name="sin_recorrido">Sin posiciones registradas en las últimas 24 h</string>
+
+    <!-- Ficha médica -->
+    <string name="ficha_medica">Ficha médica</string>
+    <string name="historial_medico">Historial médico</string>
+    <string name="sin_notas_medicas">Sin notas médicas</string>
+    <string name="nuevo_registro">Nuevo registro médico</string>
+    <string name="profesional">Profesional o centro</string>
+    <string name="adjuntar_documento">Adjuntar documento (PDF o imagen)</string>
+    <string name="subiendo_adjunto">Subiendo el documento…</string>
+    <string name="adjunto_no_subido">El registro se ha guardado, pero el archivo adjunto no se ha podido subir.</string>
+    <string name="ver_adjunto">Ver adjunto</string>
+    <string name="borrar_registro">Borrar registro</string>
+    <string name="borrar_registro_texto">¿Borrar «%1$s» del historial médico?</string>
+    <string name="sin_registros">Sin registros</string>
+    <string name="sin_registros_texto">Añade consultas, informes, analíticas o vacunas.</string>
+    <string name="consulta_historial_todos">Todos los registros, del más reciente al más antiguo</string>
+    <string name="consulta_historial_tipo">Solo «%1$s», del más reciente al más antiguo</string>
+
+    <!-- ===== Formulario del andador ===== -->
+    <string name="anadir_andador_texto">Escanea el QR del andador y completa los datos de la persona mayor</string>
+    <string name="editar_andador_texto">Actualiza los datos de la persona, sus contactos y su ficha médica</string>
+    <string name="vincular_qr">Vincular con el QR</string>
+    <string name="vincular_qr_texto">Cada andador lleva una pegatina con su código QR</string>
+    <string name="escanear_qr">Escanear el QR del andador</string>
+    <string name="escanear_qr_prompt">Enfoca el código QR pegado en el andador</string>
+    <string name="id_andador">ID del andador</string>
+    <string name="codigo">Código</string>
+    <string name="vincular_opcional">Los andadores se añaden únicamente escaneando su QR: el ID y el código se rellenan solos.</string>
+    <string name="qr_leido">QR leído: andador %1$s. Completa los datos y pulsa Guardar.</string>
+    <string name="qr_no_valido">Este QR no es de un andador AndaTech</string>
+    <string name="persona_mayor">Persona mayor</string>
+    <string name="nombre_persona">Nombre de la persona mayor</string>
+    <string name="edad_no_valida">Introduce una edad entre 40 y 120</string>
+    <string name="contactos_texto">El principal aparece en el botón de llamada y en las notificaciones.</string>
+    <string name="anadir_contacto">Añadir contacto</string>
+    <string name="desde_agenda">Desde la agenda</string>
+    <string name="telefono_no_valido">Teléfono no válido</string>
+    <string name="no_se_pudo_leer_contacto">No se pudo leer el contacto</string>
+    <string name="datos_andador">Andador</string>
+    <string name="nombre_andador">Nombre del andador</string>
+    <string name="nombre_andador_ayuda">Por ejemplo: «Andador de la abuela»</string>
+    <string name="andador_de_x">Andador de %1$s</string>
+    <string name="guardar_andador">Guardar</string>
+    <string name="codigo_incorrecto">Código incorrecto para ese andador</string>
+    <string name="id_y_codigo">ID: %1$s · Código de vinculación: %2$s</string>
+    <string name="unido_como_cuidador">Te has unido como cuidador de este andador</string>
+    <string name="andador_reclamado">Andador vinculado: ahora eres su cuidador principal</string>
+    <string name="permiso_camara">Permiso de cámara</string>
+    <string name="permiso_camara_texto">La cámara se usa para leer el QR del andador y para hacer la foto de la persona.</string>
+
+    <!-- ===== Notificaciones ===== -->
+    <string name="filtros">Filtros</string>
+    <string name="filtros_x">Filtros (%1$d)</string>
+    <string name="filtrar_avisos">Filtrar avisos</string>
+    <string name="filtrar_avisos_texto">Combina los filtros para encontrar justo lo que buscas.</string>
+    <string name="todos_los_andadores">Todos los andadores</string>
+    <string name="solo_no_leidos">Solo no leídos</string>
+    <string name="cualquier_fecha">Cualquier fecha</string>
+    <string name="rango_fechas">%1$s – %2$s</string>
+    <string name="elige_fechas">Elige el rango de fechas</string>
+    <string name="mas_recientes">Más recientes primero</string>
+    <string name="mas_antiguos">Más antiguos primero</string>
+    <string name="consulta_x">Mostrando: %1$s · %2$s</string>
+    <string name="no_hay_sin_leer">No hay avisos sin leer</string>
+
+    <!-- ===== Perfil ===== -->
+    <string name="cuidador">Cuidador</string>
+    <string name="cuidador_x">Cuidador · %1$s</string>
+    <string name="datos_personales">Datos personales</string>
+    <string name="editar_datos">Editar datos</string>
+    <string name="datos_guardados">Datos guardados</string>
+    <string name="centro_residencia">Centro o residencia (opcional)</string>
+    <string name="miembro_desde">Miembro desde</string>
+    <string name="ultimo_acceso">Último acceso</string>
+    <string name="ultimos_accesos">Últimos accesos</string>
+    <string name="preferencias_avisos">Notificaciones</string>
+    <string name="preferencias_avisos_texto">Elige qué avisos quieres recibir en este móvil</string>
+    <string name="pref_caidas">Caídas</string>
+    <string name="pref_sos">Botón SOS</string>
+    <string name="pref_temperatura">Temperatura extrema</string>
+    <string name="pref_bateria">Batería baja del andador</string>
+    <string name="pref_zona">Salida de la zona segura</string>
+    <string name="pref_obstaculos">Obstáculos</string>
+    <string name="pref_otros">Otros avisos</string>
+    <string name="seguridad">Seguridad</string>
+    <string name="seguridad_correo">Tu cuenta usa correo y contraseña.</string>
+    <string name="seguridad_proveedor">Has entrado con %1$s: la contraseña se gestiona en ese servicio.</string>
+    <string name="cambiar_contrasena">Cambiar contraseña</string>
+    <string name="cambiar_contrasena_texto">Por seguridad te pediremos tu contraseña actual</string>
+    <string name="cambiar_correo">Cambiar correo electrónico</string>
+    <string name="cambiar_correo_texto">Te enviaremos un enlace al correo nuevo. El cambio se completa al pulsarlo.</string>
+    <string name="nuevo_correo">Correo nuevo</string>
+    <string name="contrasena_actual">Contraseña actual</string>
+    <string name="contrasena_nueva">Contraseña nueva</string>
+    <string name="repite_contrasena">Repite la contraseña nueva</string>
+    <string name="contrasena_actual_incorrecta">La contraseña actual no es correcta</string>
+    <string name="contrasena_igual">Debe ser distinta de la actual</string>
+    <string name="contrasenas_no_coinciden">Las contraseñas no coinciden</string>
+    <string name="contrasena_debil">Contraseña demasiado débil</string>
+    <string name="contrasena_cambiada">Contraseña cambiada</string>
+    <string name="contrasena_cambiada_texto">Tu contraseña se ha actualizado correctamente.</string>
+    <string name="fuerza_debil">Contraseña débil</string>
+    <string name="fuerza_media">Contraseña aceptable</string>
+    <string name="fuerza_fuerte">Contraseña fuerte</string>
+    <string name="reenviar_verificacion">Reenviar correo de verificación</string>
+    <string name="verificacion_enviada">Correo de verificación enviado</string>
+    <string name="correo_verificado">Verificado</string>
+    <string name="correo_sin_verificar">Correo sin verificar</string>
+    <string name="revisa_correo">Revisa tu correo</string>
+    <string name="correo_cambio_enviado">Hemos enviado un enlace a %1$s. Ábrelo para confirmar el cambio y vuelve a iniciar sesión.</string>
+    <string name="vuelve_a_entrar">Por seguridad, cierra sesión y vuelve a entrar antes de cambiar el correo.</string>
+    <string name="foto_actualizada">Foto actualizada</string>
+    <string name="metodo_correo">Correo y contraseña</string>
+    <string name="metodo_google">Google</string>
+    <string name="metodo_facebook">Facebook</string>
+    <string name="metodo_sesion">Sesión guardada</string>
+
+    <!-- ===== Ajustes ===== -->
+    <string name="ajustes_texto">Personaliza la app a tu manera</string>
+    <string name="apariencia">Apariencia (modo día / noche)</string>
+    <string name="tema_auto">Automático con el sensor de luz</string>
+    <string name="tema_claro">Modo día</string>
+    <string name="tema_oscuro">Modo noche</string>
+    <string name="tema_sistema">Igual que el sistema</string>
+    <string name="tema_auto_explicacion">Con poca luz (menos de 12 lx) se activa el modo noche y con buena luz (más de 60 lx) el modo día. Entre ambos valores no cambia, para evitar parpadeos.</string>
+    <string name="leyendo_sensor">Leyendo el sensor de luz…</string>
+    <string name="sin_sensor_luz">Este móvil no tiene sensor de luz: el modo automático no está disponible.</string>
+    <string name="luz_ambiente_x">Luz ambiente: %1$d lx</string>
+    <string name="seria_noche">modo noche</string>
+    <string name="seria_dia">modo día</string>
+    <string name="zona_histeresis">se mantiene el tema actual</string>
+    <string name="vigilancia">Avisos en segundo plano</string>
+    <string name="vigilancia_activar">Vigilar aunque la app esté cerrada</string>
+    <string name="vigilancia_texto">AndaTech sigue pendiente de tus andadores aunque cierres la app y te avisa al instante, también después de reiniciar el móvil.</string>
+    <string name="ajustes_notificaciones_sistema">Ajustes de notificaciones del sistema</string>
+
+    <!-- ===== Acerca de ===== -->
+    <string name="acerca_eslogan">Transformamos el andador tradicional en un compañero inteligente que protege cada paso, previene accidentes y conecta a las familias con sus mayores en tiempo real.</string>
+    <string name="acerca_problema_titulo">El problema</string>
+    <string name="acerca_problema">El envejecimiento de la población y la pérdida progresiva de movilidad plantean un reto diario para millones de personas mayores y sus familias. Mientras que los usuarios de andadores buscan conservar su independencia tanto dentro de casa como en sus paseos cotidianos, sus familiares y cuidadores conviven con la preocupación constante de que sufran una caída, se desorienten en la calle o tengan una emergencia sin nadie cerca para auxiliarlos. Los andadores convencionales ofrecen apoyo mecánico, pero carecen de mecanismos de prevención activa, comunicación o monitorización.</string>
+    <string name="acerca_solucion_titulo">Nuestra solución</string>
+    <string name="acerca_solucion">AndaTech convierte el andador en un andador inteligente: detecta caídas, obstáculos y situaciones de riesgo, ilumina el camino y avisa al instante a familiares y cuidadores a través de esta app, para que la persona mayor gane independencia y su familia, tranquilidad.</string>
+    <string name="acerca_publico_titulo">¿Para quién es?</string>
+    <string name="acerca_publico">El sistema va dirigido tanto a personas mayores o con movilidad reducida que desean mantener una vida activa y segura, como a familiares, cuidadores profesionales y centros geriátricos que buscan supervisar su bienestar sin invadir su intimidad.</string>
+    <string name="funciones_principales">Funciones principales</string>
+    <string name="como_funciona">Cómo funciona</string>
+    <string name="equipo">Equipo</string>
+    <string name="equipo_texto">Proyecto de IoT</string>
+    <string name="enviar_sugerencia">Enviar una sugerencia</string>
+    <string name="sugerencia_asunto">AndaTech – sugerencia</string>
+    <string name="sugerencia_cuerpo">Versión de la app: %1$s\n\n</string>
+    <string name="compartir_app">Compartir</string>
+    <string name="compartir_app_texto">Conoce AndaTech, el andador inteligente que detecta caídas y avisa a la familia en tiempo real.</string>
+    <string name="licencias">Licencias</string>
+    <string name="acerca_pie">AndaTech · Mapas © colaboradores de OpenStreetMap</string>
+
+    <!-- ===== Consola MQTT ===== -->
+    <string name="broker_prefijo">%1$s · prefijo «%2$s»</string>
+    <string name="reconectar">Reconectar</string>
+    <string name="ping">Ping</string>
+    <string name="latencia_sin_medir">Latencia: —</string>
+    <string name="latencia_x">Latencia: %1$d ms</string>
+    <string name="mqtt_error_x">MQTT: %1$s</string>
+    <string name="ordenes_andador">Órdenes al andador</string>
+    <string name="luz_on">Luz ON</string>
+    <string name="luz_off">Luz OFF</string>
+    <string name="evento_prueba">Evento de prueba</string>
+    <string name="evento_prueba_texto">Publica un evento como si lo enviara el andador: la Raspberry Pi lo guarda en Firestore y te llega la notificación.</string>
+    <string name="caida_leve">Caída leve</string>
+    <string name="caida_moderada">Caída moderada</string>
+    <string name="caida_grave">Caída grave</string>
+    <string name="publicar_prueba">Publicar evento de prueba</string>
+    <string name="prueba_publicada">Evento de prueba publicado por MQTT</string>
+    <string name="mensajes_directo">Mensajes en directo</string>
+    <string name="mensajes_directo_x">Mensajes en directo (%1$d)</string>
+    <string name="entrantes">Entrantes</string>
+    <string name="salientes">Salientes</string>
+    <string name="elige_andador">Elige un andador</string>
+
+    <!-- ===== Plurales ===== -->
+    <plurals name="avisos_resumen">
+        <item quantity="one">%1$d aviso · %2$d sin leer</item>
+        <item quantity="other">%1$d avisos · %2$d sin leer</item>
+    </plurals>
+    <plurals name="cuidadores_vinculados">
+        <item quantity="one">%1$d cuidador vinculado</item>
+        <item quantity="other">%1$d cuidadores vinculados</item>
+    </plurals>
+
+    <!-- ===== Listas ===== -->
+    <string-array name="niveles_dependencia">
+        <item>Autónomo/a · Sin dependencia</item>
+        <item>Grado I · Dependencia moderada</item>
+        <item>Grado II · Dependencia severa</item>
+        <item>Grado III · Gran dependencia</item>
+    </string-array>
+    <string-array name="grupos_sanguineos">
+        <item>A+</item>
+        <item>A−</item>
+        <item>B+</item>
+        <item>B−</item>
+        <item>AB+</item>
+        <item>AB−</item>
+        <item>0+</item>
+        <item>0−</item>
+        <item>Desconocido</item>
+    </string-array>
+    <string-array name="modelos_andador">
+        <item>AndaTech Classic</item>
+        <item>AndaTech Plus</item>
+        <item>Andador de 4 ruedas</item>
+        <item>Andador de 2 ruedas</item>
+        <item>Rollator</item>
+    </string-array>
+    <!-- Mismo orden que RegistroMedico.TIPOS -->
+    <string-array name="tipos_registro">
+        <item>Consulta</item>
+        <item>Informe</item>
+        <item>Medicación</item>
+        <item>Analítica</item>
+        <item>Alergia</item>
+        <item>Vacuna</item>
+        <item>Otro</item>
+    </string-array>
+    <string-array name="funciones_app">
+        <item>Detección de caídas con tres niveles: leve, moderada y grave</item>
+        <item>Botón SOS en el andador</item>
+        <item>Ubicación del andador en tiempo real</item>
+        <item>Zona segura con aviso al salir de ella</item>
+        <item>Estadísticas de actividad y de caídas</item>
+        <item>Luz nocturna automática según la luz ambiente</item>
+        <item>Aviso de obstáculos y escalones</item>
+        <item>Foto automática al detectar una caída</item>
+        <item>Avisos al instante para toda la familia</item>
+        <item>Hacer sonar el andador y encender su luz a distancia</item>
+    </string-array>
+    <string-array name="arquitectura_pasos">
+        <item>El andador detecta caídas, obstáculos, el botón SOS, la luz y la temperatura</item>
+        <item>Envía al instante lo que ocurre a la nube segura de AndaTech</item>
+        <item>Recibes un aviso en el móvil con la gravedad, la ubicación y, si es una caída, una foto</item>
+        <item>Desde la app ves su estado y su historial, y puedes hacerlo sonar o encender su luz</item>
+    </string-array>
+    <string-array name="equipo">
+        <item>Paula Bayo</item>
+        <item>Tommaso D\'Urso</item>
+        <item>Raúl del Bosque García</item>
+        <item>Manuel Chillerón Cano</item>
+        <item>Marta Isabel Suárez</item>
+    </string-array>
+
+    <!-- Pistas de campos OBLIGATORIOS (llevan *). Los opcionales no llevan asterisco. -->
+    <string name="campos_obligatorios_nota">Los campos marcados con * son obligatorios</string>
+    <string name="nombre_completo_ob">Nombre y apellidos *</string>
+    <string name="correo_ob">Correo electrónico *</string>
+    <string name="contrasena_ob">Contraseña *</string>
+    <string name="contrasena_actual_ob">Contraseña actual *</string>
+    <string name="contrasena_nueva_ob">Contraseña nueva *</string>
+    <string name="repite_contrasena_ob">Repite la contraseña nueva *</string>
+    <string name="nuevo_correo_ob">Correo nuevo *</string>
+    <string name="titulo_ob">Título *</string>
+    <string name="telefono_ob">Teléfono *</string>
+    <string name="id_andador_ob">ID del andador *</string>
+    <string name="codigo_ob">Código *</string>
+    <string name="nombre_persona_ob">Nombre de la persona mayor *</string>
+    <!-- Alta de andadores SOLO por QR -->
+    <string name="qr_obligatorio">Escanea el código QR del andador para añadirlo</string>
+    <string name="qr_sin_codigo">Este QR no incluye el código de vinculación. Usa la pegatina original del andador o el QR que comparte otro cuidador.</string>
+    <string name="escanear_otro_qr">Escanear otro QR</string>
+</resources>

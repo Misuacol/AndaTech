@@ -1,0 +1,83 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- Tema de AndaTech basado en Material 3 DayNight: el modo claro/oscuro solo cambia los
+     colores (values/colors.xml y values-night/colors.xml); la estructura es la misma. -->
+<resources xmlns:tools="http://schemas.android.com/tools">
+
+    <style name="Base.Theme.AndaTech" parent="Theme.Material3.DayNight.NoActionBar">
+        <!-- Roles de color -->
+        <item name="colorPrimary">@color/primario</item>
+        <item name="colorOnPrimary">@color/sobre_primario</item>
+        <item name="colorPrimaryContainer">@color/contenedor_primario</item>
+        <item name="colorOnPrimaryContainer">@color/sobre_contenedor_primario</item>
+        <item name="colorSecondary">@color/acento</item>
+        <item name="colorOnSecondary">@color/sobre_acento</item>
+        <item name="colorSecondaryContainer">@color/contenedor_acento</item>
+        <item name="colorOnSecondaryContainer">@color/sobre_contenedor_acento</item>
+        <item name="colorTertiary">@color/azul_cielo</item>
+        <item name="colorError">@color/error</item>
+
+        <!-- Superficies -->
+        <item name="android:colorBackground">@color/fondo_app</item>
+        <item name="android:windowBackground">@color/fondo_app</item>
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+        <item name="colorSurfaceVariant">@color/superficie_alta</item>
+        <item name="colorOnSurfaceVariant">@color/texto_secundario</item>
+        <item name="colorOutline">@color/borde_suave</item>
+        <item name="colorOutlineVariant">@color/borde_suave</item>
+        <item name="colorSurfaceContainerLowest">@color/superficie</item>
+        <item name="colorSurfaceContainerLow">@color/superficie</item>
+        <item name="colorSurfaceContainer">@color/superficie_alta</item>
+        <item name="colorSurfaceContainerHigh">@color/superficie_alta</item>
+        <item name="colorSurfaceContainerHighest">@color/superficie_maxima</item>
+
+        <!-- Tipografía: Poppins en títulos, botones y etiquetas -->
+        <item name="textAppearanceHeadlineLarge">@style/TextAppearance.AndaTech.Display</item>
+        <item name="textAppearanceHeadlineMedium">@style/TextAppearance.AndaTech.Titular</item>
+        <item name="textAppearanceHeadlineSmall">@style/TextAppearance.AndaTech.Titulo</item>
+        <item name="textAppearanceTitleLarge">@style/TextAppearance.AndaTech.Titulo</item>
+        <item name="textAppearanceTitleMedium">@style/TextAppearance.AndaTech.Seccion</item>
+        <item name="textAppearanceTitleSmall">@style/TextAppearance.AndaTech.Subtitulo</item>
+        <item name="textAppearanceLabelLarge">@style/TextAppearance.AndaTech.Boton</item>
+
+        <!-- Componentes -->
+        <item name="materialCardViewStyle">@style/AndaTech.Card</item>
+        <item name="chipStyle">@style/AndaTech.Chip</item>
+        <item name="textInputStyle">@style/AndaTech.Campo</item>
+        <item name="materialButtonStyle">@style/AndaTech.Boton</item>
+        <item name="materialButtonOutlinedStyle">@style/AndaTech.Boton.Contorno</item>
+        <item name="tabStyle">@style/AndaTech.Tabs</item>
+
+        <!-- Barras del sistema (pantalla completa / edge-to-edge) -->
+        <item name="android:windowLightStatusBar">false</item>
+        <item name="android:enforceNavigationBarContrast" tools:targetApi="29">false</item>
+    </style>
+
+    <style name="Theme.AndaTech" parent="Base.Theme.AndaTech" />
+
+    <!-- Splash screen (API SplashScreen de AndroidX): fondo azul noche y logotipo -->
+    <style name="Theme.AndaTech.Splash" parent="Theme.SplashScreen">
+        <item name="windowSplashScreenBackground">@color/azul_noche</item>
+        <item name="windowSplashScreenAnimatedIcon">@drawable/ic_splash</item>
+        <item name="windowSplashScreenAnimationDuration">700</item>
+        <item name="postSplashScreenTheme">@style/Theme.AndaTech</item>
+    </style>
+
+    <!-- Banner superior: iconos y textos blancos sobre azul noche en los dos modos -->
+    <style name="ThemeOverlay.AndaTech.Toolbar" parent="ThemeOverlay.Material3.Dark.ActionBar">
+        <item name="colorControlNormal">@color/sobre_barra_superior</item>
+        <item name="colorOnSurface">@color/sobre_barra_superior</item>
+        <item name="colorOnSurfaceVariant">@color/sobre_barra_superior</item>
+        <item name="android:textColorPrimary">@color/sobre_barra_superior</item>
+        <item name="actionMenuTextColor">@color/sobre_barra_superior</item>
+    </style>
+
+    <style name="ThemeOverlay.AndaTech.Popup" parent="ThemeOverlay.Material3.Light">
+        <item name="colorSurface">@color/superficie</item>
+        <item name="colorOnSurface">@color/texto_principal</item>
+    </style>
+
+    <style name="ThemeOverlay.AndaTech.BottomSheet" parent="ThemeOverlay.Material3.BottomSheetDialog">
+        <item name="bottomSheetStyle">@style/AndaTech.BottomSheet</item>
+    </style>
+</resources>

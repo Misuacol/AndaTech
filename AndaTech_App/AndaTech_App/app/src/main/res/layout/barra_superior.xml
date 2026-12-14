@@ -1,0 +1,20 @@
+<?xml version="1.0" encoding="utf-8"?>
+<!-- BANNER SUPERIOR común (barra de acciones): logo que vuelve al inicio + iconos de
+     notificaciones, Acerca de y perfil (menu_principal). Se incluye dentro de un AppBarLayout. -->
+<com.google.android.material.appbar.MaterialToolbar xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    android:id="@+id/toolbar"
+    style="@style/AndaTech.Toolbar"
+    android:layout_width="match_parent"
+    android:layout_height="?attr/actionBarSize"
+    app:contentInsetStartWithNavigation="0dp">
+
+    <ImageView
+        android:id="@+id/logo"
+        android:layout_width="@dimen/logo_toolbar_ancho"
+        android:layout_height="@dimen/logo_toolbar_alto"
+        android:background="?attr/selectableItemBackgroundBorderless"
+        android:contentDescription="@string/logo_inicio"
+        android:scaleType="fitStart"
+        app:srcCompat="@drawable/logo_blanco" />
+</com.google.android.material.appbar.MaterialToolbar>
