@@ -201,6 +201,73 @@
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 
+                <!-- ===== Andador ===== -->
+                <com.google.android.material.card.MaterialCardView
+                    android:id="@+id/tarjetaAndador"
+                    style="@style/AndaTech.Card"
+                    android:layout_width="match_parent"
+                    android:layout_height="wrap_content"
+                    android:layout_marginTop="@dimen/separacion">
+
+                    <LinearLayout
+                        android:layout_width="match_parent"
+                        android:layout_height="wrap_content"
+                        android:orientation="vertical"
+                        android:padding="16dp">
+
+                        <TextView
+                            android:layout_width="wrap_content"
+                            android:layout_height="wrap_content"
+                            android:drawablePadding="8dp"
+                            android:gravity="center_vertical"
+                            android:text="@string/datos_andador"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
+                            android:textColor="@color/texto_principal"
+                            app:drawableStartCompat="@drawable/ic_andar"
+                            app:drawableTint="@color/primario" />
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            android:id="@+id/campoNombreAndador"
+                            style="@style/AndaTech.Campo"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/nombre_andador"
+                            app:helperText="@string/nombre_andador_ayuda">
+
+                            <com.google.android.material.textfield.TextInputEditText
+                                android:id="@+id/nombreAndador"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <com.google.android.material.textfield.TextInputLayout
+                            style="@style/AndaTech.Campo.Desplegable"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="10dp"
+                            android:hint="@string/modelo">
+
+                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
+                                android:id="@+id/modeloAndador"
+                                android:layout_width="match_parent"
+                                android:layout_height="wrap_content"
+                                android:inputType="textCapSentences" />
+                        </com.google.android.material.textfield.TextInputLayout>
+
+                        <TextView
+                            android:id="@+id/infoIdAndador"
+                            android:layout_width="match_parent"
+                            android:layout_height="wrap_content"
+                            android:layout_marginTop="8dp"
+                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
+                            android:textColor="@color/texto_secundario"
+                            android:textIsSelectable="true"
+                            android:visibility="gone" />
+                    </LinearLayout>
+                </com.google.android.material.card.MaterialCardView>
+
                 <!-- ===== Persona mayor ===== -->
                 <com.google.android.material.card.MaterialCardView
                     android:id="@+id/tarjetaPersona"
@@ -552,73 +619,6 @@
                                 android:inputType="textCapSentences|textMultiLine"
                                 android:minLines="2" />
                         </com.google.android.material.textfield.TextInputLayout>
-                    </LinearLayout>
-                </com.google.android.material.card.MaterialCardView>
-
-                <!-- ===== Andador ===== -->
-                <com.google.android.material.card.MaterialCardView
-                    android:id="@+id/tarjetaAndador"
-                    style="@style/AndaTech.Card"
-                    android:layout_width="match_parent"
-                    android:layout_height="wrap_content"
-                    android:layout_marginTop="@dimen/separacion">
-
-                    <LinearLayout
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        android:orientation="vertical"
-                        android:padding="16dp">
-
-                        <TextView
-                            android:layout_width="wrap_content"
-                            android:layout_height="wrap_content"
-                            android:drawablePadding="8dp"
-                            android:gravity="center_vertical"
-                            android:text="@string/datos_andador"
-                            android:textAppearance="@style/TextAppearance.AndaTech.Seccion"
-                            android:textColor="@color/texto_principal"
-                            app:drawableStartCompat="@drawable/ic_andar"
-                            app:drawableTint="@color/primario" />
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            android:id="@+id/campoNombreAndador"
-                            style="@style/AndaTech.Campo"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:hint="@string/nombre_andador"
-                            app:helperText="@string/nombre_andador_ayuda">
-
-                            <com.google.android.material.textfield.TextInputEditText
-                                android:id="@+id/nombreAndador"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="textCapSentences" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <com.google.android.material.textfield.TextInputLayout
-                            style="@style/AndaTech.Campo.Desplegable"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="10dp"
-                            android:hint="@string/modelo">
-
-                            <com.google.android.material.textfield.MaterialAutoCompleteTextView
-                                android:id="@+id/modeloAndador"
-                                android:layout_width="match_parent"
-                                android:layout_height="wrap_content"
-                                android:inputType="textCapSentences" />
-                        </com.google.android.material.textfield.TextInputLayout>
-
-                        <TextView
-                            android:id="@+id/infoIdAndador"
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            android:layout_marginTop="8dp"
-                            android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
-                            android:textColor="@color/texto_secundario"
-                            android:textIsSelectable="true"
-                            android:visibility="gone" />
                     </LinearLayout>
                 </com.google.android.material.card.MaterialCardView>
 

@@ -49,10 +49,13 @@ import com.google.firebase.auth.FirebaseAuthRecentLoginRequiredException;
 import com.google.firebase.auth.FirebaseUser;
 import com.google.firebase.auth.UserInfo;
 import com.google.firebase.auth.UserProfileChangeRequest;
+import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.ListenerRegistration;
 
 import java.io.File;
+import java.util.ArrayList;
 import java.util.HashMap;
+import java.util.List;
 import java.util.Map;
 
 /**
@@ -97,7 +100,6 @@ public class PerfilActivity extends BaseActivity {
 
         prepararKpi(R.id.kpiAndadoresPerfil, R.drawable.ic_andar, R.string.mis_andadores);
         prepararKpi(R.id.kpiAvisosPerfil, R.drawable.ic_notificaciones, R.string.sin_leer);
-        prepararKpi(R.id.kpiAccesosPerfil, R.drawable.ic_historial, R.string.accesos);
 
         RecyclerView lista = findViewById(R.id.listaAccesos);
         lista.setLayoutManager(new LinearLayoutManager(this));
@@ -128,8 +130,16 @@ public class PerfilActivity extends BaseActivity {
             usuario = Usuario.desdeDocumento(d);
             pintarUsuario();
         });
-        escuchaAccesos = Repositorio.ultimosAccesos(5).addSnapshotListener((snap, e) -> {
-            if (snap != null) accesos.mostrar(snap.getDocuments());
+        escuchaAccesos = Repositorio.ultimosAccesos(15).addSnapshotListener((snap, e) -> {
+            if (snap != null) {
+                List<DocumentSnapshot> filtrados = new ArrayList<>();
+                for (DocumentSnapshot doc : snap.getDocuments()) {
+                    if (doc.getData() != null && doc.getData().containsValue("sesion_guardada")) continue;
+                    filtrados.add(doc);
+                    if (filtrados.size() == 5) break;
+                }
+                accesos.mostrar(filtrados);
+            }
         });
         contador = new ContadorNoLeidos().iniciar(n -> kpi(R.id.kpiAvisosPerfil, String.valueOf(n)));
         Repositorio.misAndadoresSinOrden().get().addOnSuccessListener(this, snap ->
@@ -209,7 +219,6 @@ public class PerfilActivity extends BaseActivity {
         Avatar.mostrar(findViewById(R.id.fotoPerfil), findViewById(R.id.inicialesPerfil), foto, nombre);
         ((TextView) findViewById(R.id.rolPerfil)).setText(usuario.parentesco.isEmpty() ? getString(R.string.cuidador)
                 : getString(R.string.cuidador_x, usuario.parentesco));
-        kpi(R.id.kpiAccesosPerfil, String.valueOf(usuario.numeroAccesos));
 
         LinearLayout datos = findViewById(R.id.datosPerfil);
         datos.removeAllViews();
