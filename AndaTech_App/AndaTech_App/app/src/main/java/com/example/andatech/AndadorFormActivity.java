@@ -69,6 +69,7 @@ public class AndadorFormActivity extends BaseActivity {
     private Andador original;
     private Uri fotoUri;           // foto nueva elegida (galería o cámara)
     private Uri fotoCamara;        // fichero temporal para la cámara
+    private boolean escaneoPendiente;   // el permiso de cámara se pidió para escanear el QR (no para la foto)
     private boolean quitarFoto = false;
     private boolean cargado = false;
 
@@ -95,8 +96,12 @@ public class AndadorFormActivity extends BaseActivity {
 
     private final ActivityResultLauncher<String> permisoCamara = registerForActivityResult(
             new ActivityResultContracts.RequestPermission(), concedido -> {
-                if (Boolean.TRUE.equals(concedido)) abrirCamara();
-                else permisoDenegado();
+                boolean paraEscanear = escaneoPendiente;
+                escaneoPendiente = false;
+                if (Boolean.TRUE.equals(concedido)) {
+                    if (paraEscanear) abrirEscaner();
+                    else abrirCamara();
+                } else permisoDenegado();
             });
 
     private final ActivityResultLauncher<Intent> agenda = registerForActivityResult(
@@ -216,6 +221,25 @@ public class AndadorFormActivity extends BaseActivity {
 
     private void lanzarEscaner() {
         if (idEdicion != null) return;
+        if (ContextCompat.checkSelfPermission(this, Manifest.permission.CAMERA) == PackageManager.PERMISSION_GRANTED) {
+            abrirEscaner();
+        } else if (shouldShowRequestPermissionRationale(Manifest.permission.CAMERA)) {
+            new MaterialAlertDialogBuilder(this)
+                    .setTitle(R.string.permiso_camara)
+                    .setMessage(R.string.permiso_camara_texto)
+                    .setPositiveButton(R.string.permitir, (d, w) -> {
+                        escaneoPendiente = true;
+                        permisoCamara.launch(Manifest.permission.CAMERA);
+                    })
+                    .setNegativeButton(R.string.ahora_no, null)
+                    .show();
+        } else {
+            escaneoPendiente = true;
+            permisoCamara.launch(Manifest.permission.CAMERA);
+        }
+    }
+
+    private void abrirEscaner() {
         escanear.launch(new ScanOptions()
                 .setDesiredBarcodeFormats(ScanOptions.QR_CODE)
                 .setPrompt(getString(R.string.escanear_qr_prompt))
@@ -488,7 +512,7 @@ public class AndadorFormActivity extends BaseActivity {
         p.edad = anios;
         int sexo = chipsSexo.getCheckedChipId();
         p.sexo = sexo == R.id.chipMujer ? Persona.SEXO_MUJER : sexo == R.id.chipHombre ? Persona.SEXO_HOMBRE
-                : sexo == R.id.chipOtro ? Persona.SEXO_OTRO : "";
+                                                               : sexo == R.id.chipOtro ? Persona.SEXO_OTRO : "";
         p.nivelDependencia = Texto.limpio(dependencia.getText());
         p.grupoSanguineo = Texto.limpio(grupo.getText());
         p.alergias = Texto.lista(alergias.getText());

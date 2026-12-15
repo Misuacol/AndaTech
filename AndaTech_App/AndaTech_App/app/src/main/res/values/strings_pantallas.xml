@@ -335,6 +335,7 @@
     <string name="equipo">Equipo</string>
     <string name="equipo_texto">Proyecto de IoT</string>
     <string name="enviar_sugerencia">Enviar una sugerencia</string>
+    <string name="sugerencia_correo" translatable="false">andatechiot@gmail.com</string>
     <string name="sugerencia_asunto">AndaTech – sugerencia</string>
     <string name="sugerencia_cuerpo">Versión de la app: %1$s\n\n</string>
     <string name="compartir_app">Compartir</string>

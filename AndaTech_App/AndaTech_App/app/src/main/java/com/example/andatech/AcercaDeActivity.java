@@ -70,7 +70,8 @@ public class AcercaDeActivity extends BaseActivity {
         equipo.setAdapter(new EquipoAdapter(getResources().getStringArray(R.array.equipo)));
 
         // INTENCIONES implícitas
-        findViewById(R.id.btnSugerencia).setOnClickListener(v -> Intenciones.correo(this, "",
+        findViewById(R.id.btnSugerencia).setOnClickListener(v -> Intenciones.correo(this,
+                getString(R.string.sugerencia_correo),
                 getString(R.string.sugerencia_asunto), getString(R.string.sugerencia_cuerpo, versionApp())));
         findViewById(R.id.btnCompartirApp).setOnClickListener(v -> Intenciones.compartirTexto(this,
                 getString(R.string.compartir_app), getString(R.string.compartir_app_texto)));
