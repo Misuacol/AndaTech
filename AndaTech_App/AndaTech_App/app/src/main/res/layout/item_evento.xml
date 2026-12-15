@@ -55,8 +55,6 @@
                     android:layout_width="0dp"
                     android:layout_height="wrap_content"
                     android:layout_weight="1"
-                    android:ellipsize="end"
-                    android:maxLines="2"
                     android:textAppearance="@style/TextAppearance.AndaTech.Subtitulo"
                     android:textColor="@color/texto_principal" />
 
@@ -82,8 +80,6 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:layout_marginTop="3dp"
-                android:ellipsize="end"
-                android:maxLines="2"
                 android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
                 android:textColor="@color/texto_secundario" />
 
@@ -113,8 +109,6 @@
                     android:layout_marginStart="8dp"
                     android:layout_weight="1"
                     android:drawablePadding="4dp"
-                    android:ellipsize="end"
-                    android:maxLines="1"
                     android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
                     android:textColor="@color/texto_secundario" />
 

@@ -28,7 +28,7 @@ import com.google.firebase.firestore.FirebaseFirestoreException;
  * Actividad base de todas las pantallas con sesión iniciada:
  *  - Pantalla completa (edge-to-edge) con el banner superior azul noche.
  *  - BARRA DE ACCIONES común: logo (vuelve al inicio), notificaciones con contador en tiempo
- *    real, "Acerca de" y perfil.
+ *    real, "Ajustes" y perfil.
  *  - Modo noche automático con el SENSOR DE LUZ (observador del ciclo de vida).
  *  - Aviso de "Sin conexión" (ConnectivityManager).
  *  - Registro del CICLO DE VIDA en Logcat (etiqueta "CicloVida").
@@ -98,8 +98,8 @@ public abstract class BaseActivity extends AppCompatActivity {
         } else if (id == R.id.menu_notificaciones) {
             if (!(this instanceof NotificacionesActivity)) startActivity(new Intent(this, NotificacionesActivity.class));
             return true;
-        } else if (id == R.id.menu_acerca_de) {
-            if (!(this instanceof AcercaDeActivity)) startActivity(new Intent(this, AcercaDeActivity.class));
+        } else if (id == R.id.menu_ajustes) {
+            if (!(this instanceof AjustesActivity)) startActivity(new Intent(this, AjustesActivity.class));
             return true;
         } else if (id == R.id.menu_perfil) {
             if (!(this instanceof PerfilActivity)) startActivity(new Intent(this, PerfilActivity.class));

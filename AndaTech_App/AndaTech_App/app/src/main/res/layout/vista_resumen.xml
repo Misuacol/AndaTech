@@ -22,7 +22,7 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:layout_marginTop="6dp"
-        android:maxLines="1"
+        android:maxLines="2"
         android:text="—"
         android:textAppearance="@style/TextAppearance.AndaTech.Valor"
         android:textColor="@color/blanco"
@@ -34,7 +34,6 @@
         android:id="@+id/etiquetaResumen"
         android:layout_width="wrap_content"
         android:layout_height="wrap_content"
-        android:maxLines="2"
         android:textAppearance="@style/TextAppearance.AndaTech.Pequeno"
         android:textColor="@color/blanco_roto"
         android:textSize="11sp" />

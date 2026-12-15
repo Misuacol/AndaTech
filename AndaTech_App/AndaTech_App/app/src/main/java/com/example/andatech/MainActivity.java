@@ -132,6 +132,16 @@ public class MainActivity extends BaseActivity {
         drawer = findViewById(R.id.drawer);
         scroll = findViewById(R.id.scroll);
         fab = findViewById(R.id.fabAnadir);
+        // Sube el botón justo lo necesario para que no lo tape la barra de navegación del móvil
+        // (se queda abajo a la derecha). Para subirlo o bajarlo más, cambia MARGEN_EXTRA_DP.
+        final int MARGEN_EXTRA_DP = 4;
+        androidx.core.view.ViewCompat.setOnApplyWindowInsetsListener(fab, (vista, insets) -> {
+            int nav = insets.getInsets(androidx.core.view.WindowInsetsCompat.Type.systemBars()).bottom;
+            android.view.ViewGroup.MarginLayoutParams lp = (android.view.ViewGroup.MarginLayoutParams) vista.getLayoutParams();
+            lp.bottomMargin = nav + Math.round(MARGEN_EXTRA_DP * getResources().getDisplayMetrics().density);
+            vista.setLayoutParams(lp);
+            return insets;
+        });
         configurarToolbar(findViewById(R.id.toolbar), findViewById(R.id.appBar), false);
         configurarMenuLateral(usuario);
 
@@ -220,11 +230,15 @@ public class MainActivity extends BaseActivity {
         cabecera.setOnClickListener(v -> startActivity(new Intent(this, PerfilActivity.class)));
         MaterialSwitch interruptor = cabecera.findViewById(R.id.switchModoNoche);
         ImageView iconoModo = cabecera.findViewById(R.id.iconoModo);
+        TextView textoModo = cabecera.findViewById(R.id.textoModo);
         boolean noche = Tema.esNoche(this);
         interruptor.setSaveEnabled(false);
         interruptor.setChecked(noche);
         iconoModo.setImageResource(noche ? R.drawable.ic_modo_noche : R.drawable.ic_modo_dia);
+        textoModo.setText(noche ? R.string.modo_noche : R.string.modo_dia);
         interruptor.setOnCheckedChangeListener((b, activado) -> {
+            textoModo.setText(activado ? R.string.modo_noche : R.string.modo_dia);
+            iconoModo.setImageResource(activado ? R.drawable.ic_modo_noche : R.drawable.ic_modo_dia);
             if (b.isPressed() && activado != Tema.esNoche(this)) {
                 Tema.cambiar(this, activado ? Tema.OSCURO : Tema.CLARO);
             }

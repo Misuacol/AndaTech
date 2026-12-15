@@ -54,7 +54,6 @@
             android:layout_height="wrap_content"
             android:layout_marginTop="2dp"
             android:fontFamily="monospace"
-            android:maxLines="6"
             android:textColor="@color/texto_principal"
             android:textIsSelectable="true"
             android:textSize="12sp" />

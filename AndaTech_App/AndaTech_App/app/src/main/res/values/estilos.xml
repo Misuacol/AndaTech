@@ -83,35 +83,25 @@
         <item name="strokeWidth">1dp</item>
     </style>
     <style name="AndaTech.Boton" parent="Widget.Material3.Button">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">52dp</item>
         <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
     </style>
     <style name="AndaTech.Boton.Contorno" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">52dp</item>
         <item name="strokeColor">@color/borde_suave</item>
         <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
     </style>
     <style name="AndaTech.Boton.Tonal" parent="Widget.Material3.Button.TonalButton">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">48dp</item>
         <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
     </style>
     <style name="AndaTech.Boton.Texto" parent="Widget.Material3.Button.TextButton">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
     </style>
     <style name="AndaTech.Boton.Peligro" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">52dp</item>
         <item name="strokeColor">@color/estado_alerta</item>
@@ -191,8 +181,6 @@
 
     <!-- Botones sobre el banner oscuro (cabecera del andador) -->
     <style name="AndaTech.Boton.Banner" parent="Widget.Material3.Button.OutlinedButton">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">44dp</item>
         <item name="strokeColor">@color/borde_banner</item>
@@ -201,8 +189,6 @@
         <item name="android:textAppearance">@style/TextAppearance.AndaTech.Boton</item>
     </style>
     <style name="AndaTech.Boton.BannerLleno" parent="Widget.Material3.Button">
-        <item name="android:maxLines">2</item>
-        <item name="android:ellipsize">end</item>
         <item name="cornerRadius">14dp</item>
         <item name="android:minHeight">44dp</item>
         <item name="backgroundTint">@color/azul_cielo</item>

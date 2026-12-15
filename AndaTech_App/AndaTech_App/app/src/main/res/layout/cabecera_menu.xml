@@ -65,11 +65,11 @@
             app:tint="@color/blanco" />
 
         <TextView
+            android:id="@+id/textoModo"
             android:layout_width="0dp"
             android:layout_height="wrap_content"
             android:layout_marginStart="10dp"
             android:layout_weight="1"
-            android:text="@string/modo_noche"
             android:textAppearance="@style/TextAppearance.AndaTech.Cuerpo"
             android:textColor="@color/blanco" />
 

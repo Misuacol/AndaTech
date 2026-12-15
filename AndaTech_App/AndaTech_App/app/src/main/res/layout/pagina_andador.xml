@@ -186,7 +186,8 @@
                     android:layout_height="@dimen/logo_toolbar_alto"
                     android:background="?attr/selectableItemBackgroundBorderless"
                     android:contentDescription="@string/logo_inicio"
-                    android:scaleType="fitStart"
+                    android:layout_gravity="center_vertical"
+                    android:scaleType="fitCenter"
                     app:srcCompat="@drawable/logo_blanco" />
             </com.google.android.material.appbar.MaterialToolbar>
         </com.google.android.material.appbar.CollapsingToolbarLayout>

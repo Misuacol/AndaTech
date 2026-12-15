@@ -33,6 +33,7 @@
     <string name="andado_hoy_x">%1$s andado hoy</string>
     <string name="historia_descripcion">%1$s, %2$s, %3$s</string>
     <string name="modo_noche">Modo noche</string>
+    <string name="modo_dia">Modo día</string>
     <string name="foto_perfil">Foto de perfil</string>
     <string name="modo_avion_activado">Modo avión activado: no recibirás avisos hasta que lo quites</string>
     <string name="permiso_notificaciones_explicacion">Activa las notificaciones para recibir al momento las caídas y los SOS de tus andadores.</string>
