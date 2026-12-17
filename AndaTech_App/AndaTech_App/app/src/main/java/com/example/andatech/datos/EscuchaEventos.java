@@ -3,6 +3,7 @@ package com.example.andatech.datos;
 import android.util.Log;
 
 import com.example.andatech.modelo.Evento;
+import com.example.andatech.modelo.TipoEvento;
 import com.google.firebase.firestore.DocumentSnapshot;
 import com.google.firebase.firestore.FirebaseFirestoreException;
 import com.google.firebase.firestore.ListenerRegistration;
@@ -70,6 +71,7 @@ public class EscuchaEventos {
             List<Evento> lista = new ArrayList<>();
             for (DocumentSnapshot d : snap.getDocuments()) {
                 Evento e = Evento.desdeDocumento(d);
+                if (TipoEvento.oculto(e.tipo)) continue;
                 if (nivel == 0 || consulta.cumple(e)) lista.add(e);
             }
             if (nivel > 0) {

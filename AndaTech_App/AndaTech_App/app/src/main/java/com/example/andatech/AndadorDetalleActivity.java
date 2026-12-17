@@ -20,6 +20,8 @@ import androidx.lifecycle.ViewModelProvider;
 import androidx.viewpager2.adapter.FragmentStateAdapter;
 import androidx.viewpager2.widget.ViewPager2;
 
+import com.example.andatech.datos.ContadorNoLeidos;
+import com.example.andatech.modelo.TipoEvento;
 import com.example.andatech.datos.Repositorio;
 import com.example.andatech.modelo.Andador;
 import com.example.andatech.mqtt.MqttGestor;
@@ -67,6 +69,7 @@ public class AndadorDetalleActivity extends BaseActivity {
     private TabLayout pestanas;
     private ViewPager2 paginas;
     private ListenerRegistration escuchaNoLeidos;
+    private ContadorNoLeidos contadorGlobal;
 
     @Override
     protected void onCreate(@Nullable Bundle savedInstanceState) {
@@ -119,21 +122,33 @@ public class AndadorDetalleActivity extends BaseActivity {
                         if (snap == null) return;
                         TabLayout.Tab tab = pestanas.getTabAt(PESTANA_AVISOS);
                         if (tab == null) return;
-                        if (snap.isEmpty()) {
+                        int visibles = 0;
+                        for (com.google.firebase.firestore.DocumentSnapshot d : snap.getDocuments()) {
+                            if (!TipoEvento.oculto(d.getString("tipo"))) visibles++;
+                        }
+                        if (visibles == 0) {
                             tab.removeBadge();
                         } else {
                             BadgeDrawable badge = tab.getOrCreateBadge();
-                            badge.setNumber(snap.size());
+                            badge.setNumber(visibles);
                             badge.setBackgroundColor(ContextCompat.getColor(this, R.color.estado_alerta));
                         }
                     });
         }
+        // El anillo rojo depende de las caídas/SOS sin leer: se repinta al leerlas
+        contadorGlobal = new ContadorNoLeidos().iniciar(n -> {
+            if (andador == null) return;
+            ViewCompat.setBackgroundTintList(findViewById(R.id.anilloAndador),
+                    ColorStateList.valueOf(GravedadUi.colorEstadoAndador(this, andador)));
+        });
     }
 
     @Override
     protected void onStop() {
         if (escuchaNoLeidos != null) escuchaNoLeidos.remove();
         escuchaNoLeidos = null;
+        if (contadorGlobal != null) contadorGlobal.detener();
+        contadorGlobal = null;
         MqttGestor.get(this).soltar();
         super.onStop();
     }

@@ -312,7 +312,7 @@ public final class Repositorio {
         return db().collectionGroup(Coleccion.EVENTOS)
                 .whereArrayContains(Coleccion.CUIDADORES, uid())
                 .whereEqualTo(Coleccion.LEIDO, false)
-                .limit(99);
+                .limit(300);
     }
 
     /** CONSULTA DE AGREGACIÓN: número de caídas de un andador (el servidor cuenta, no se

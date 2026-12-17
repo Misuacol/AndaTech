@@ -120,10 +120,9 @@ public class Andador {
         return nombre == null || nombre.isEmpty() ? id : nombre;
     }
 
-    /** Caída o SOS en las últimas 24 h: el anillo de la historia se pinta de rojo. */
+    /** Caída o SOS en las últimas 24 h SIN LEER: el anillo de la historia se pinta de rojo.
+     *  En cuanto se marca como leído, el anillo vuelve a su color normal. */
     public boolean alertaReciente() {
-        if (ultimoFecha == null) return false;
-        boolean critico = "CAIDA".equals(ultimoTipo) || "SOS".equals(ultimoTipo);
-        return critico && System.currentTimeMillis() - ultimoFecha.getTime() < 24 * 3600 * 1000L;
+        return com.example.andatech.datos.ContadorNoLeidos.andadoresConAlerta.contains(id);
     }
 }

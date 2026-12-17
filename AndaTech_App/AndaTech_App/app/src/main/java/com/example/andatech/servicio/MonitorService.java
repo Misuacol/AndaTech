@@ -20,6 +20,7 @@ import com.example.andatech.datos.Repositorio;
 import com.example.andatech.modelo.Andador;
 import com.example.andatech.modelo.Contacto;
 import com.example.andatech.modelo.Evento;
+import com.example.andatech.modelo.TipoEvento;
 import com.example.andatech.modelo.Usuario;
 import com.example.andatech.util.Ajustes;
 import com.example.andatech.util.Formato;
@@ -152,6 +153,7 @@ public class MonitorService extends Service {
 
     /** Respeta las preferencias de notificación guardadas en el perfil (usuarios/{uid}.preferencias). */
     private boolean quiereAviso(Evento e) {
+        if (TipoEvento.oculto(e.tipo)) return false;
         if (usuario == null) return true;
         switch (e.tipo) {
             case "CAIDA": return usuario.preferencia("notifCaidas", true);
@@ -159,7 +161,7 @@ public class MonitorService extends Service {
             case "TEMPERATURA": return usuario.preferencia("notifTemperatura", true);
             case "BATERIA": return usuario.preferencia("notifBateria", true);
             case "ZONA": return usuario.preferencia("notifZona", true);
-            case "OBSTACULO": return usuario.preferencia("notifObstaculos", false);
+            case "OBSTACULO": return false;
             case "NOTA": return false;
             default: return usuario.preferencia("notifOtros", true);
         }

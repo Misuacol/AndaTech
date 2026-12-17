@@ -65,11 +65,11 @@ import java.util.Map;
  */
 public class PerfilActivity extends BaseActivity {
     private static final String[] PREFERENCIAS = {"notifCaidas", "notifSos", "notifTemperatura",
-            "notifBateria", "notifZona", "notifObstaculos", "notifOtros"};
+            "notifBateria", "notifZona", "notifOtros"};
     private static final int[] ICONOS_PREFERENCIAS = {R.drawable.ic_caida, R.drawable.ic_sos, R.drawable.ic_temperatura,
-            R.drawable.ic_bateria_baja, R.drawable.ic_zona, R.drawable.ic_obstaculo, R.drawable.ic_notificaciones};
+            R.drawable.ic_bateria_baja, R.drawable.ic_zona, R.drawable.ic_notificaciones};
     private static final int[] TEXTOS_PREFERENCIAS = {R.string.pref_caidas, R.string.pref_sos, R.string.pref_temperatura,
-            R.string.pref_bateria, R.string.pref_zona, R.string.pref_obstaculos, R.string.pref_otros};
+            R.string.pref_bateria, R.string.pref_zona, R.string.pref_otros};
 
     private Usuario usuario;
     private ListenerRegistration escuchaUsuario, escuchaAccesos;
@@ -239,7 +239,7 @@ public class PerfilActivity extends BaseActivity {
         LinearLayout prefs = findViewById(R.id.preferenciasPerfil);
         for (int i = 0; i < PREFERENCIAS.length && i < prefs.getChildCount(); i++) {
             MaterialSwitch s = prefs.getChildAt(i).findViewById(R.id.interruptor);
-            boolean valor = usuario.preferencia(PREFERENCIAS[i], !"notifObstaculos".equals(PREFERENCIAS[i]));
+            boolean valor = usuario.preferencia(PREFERENCIAS[i], true);
             if (s.isChecked() != valor) {
                 s.setTag("pintando");
                 s.setChecked(valor);
@@ -255,7 +255,7 @@ public class PerfilActivity extends BaseActivity {
             ((ImageView) fila.findViewById(R.id.iconoInterruptor)).setImageResource(ICONOS_PREFERENCIAS[i]);
             ((TextView) fila.findViewById(R.id.textoInterruptor)).setText(TEXTOS_PREFERENCIAS[i]);
             MaterialSwitch s = fila.findViewById(R.id.interruptor);
-            s.setChecked(!"notifObstaculos".equals(PREFERENCIAS[i]));
+            s.setChecked(true);
             final String clave = PREFERENCIAS[i];
             s.setOnCheckedChangeListener((b, marcado) -> {
                 if (b.getTag() != null) return;   // cambio hecho por código

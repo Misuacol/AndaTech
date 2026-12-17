@@ -14,9 +14,14 @@ public final class TipoEvento {
     public static final String INFO = "INFO";
 
     /** Orden de los filtros en la pantalla de notificaciones. */
-    public static final String[] TODOS = {CAIDA, SOS, TEMPERATURA, BATERIA, ZONA, OBSTACULO, INACTIVIDAD, CONEXION, NOTA};
+    public static final String[] TODOS = {CAIDA, SOS, TEMPERATURA, BATERIA, ZONA, INACTIVIDAD, CONEXION, NOTA};
 
     private TipoEvento() { }
+
+    /** Avisos que la app no muestra nunca (ni en listas, ni en contadores, ni como notificación). */
+    public static boolean oculto(String tipo) {
+        return OBSTACULO.equals(tipo);
+    }
 
     public static boolean esCritico(String tipo) {
         return CAIDA.equals(tipo) || SOS.equals(tipo);

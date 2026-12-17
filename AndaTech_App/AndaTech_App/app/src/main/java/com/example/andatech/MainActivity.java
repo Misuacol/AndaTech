@@ -33,6 +33,7 @@ import com.bumptech.glide.Glide;
 import com.bumptech.glide.request.target.CustomTarget;
 import com.bumptech.glide.request.transition.Transition;
 import com.example.andatech.datos.ConsultaEventos;
+import com.example.andatech.datos.ContadorNoLeidos;
 import com.example.andatech.datos.EscuchaEventos;
 import com.example.andatech.datos.Repositorio;
 import com.example.andatech.modelo.Andador;
@@ -97,6 +98,7 @@ public class MainActivity extends BaseActivity {
     private ListenerRegistration escuchaAndadores, escuchaUsuario;
     private boolean mqttRetenido = false;
     private EscuchaEventos escuchaAvisos;
+    private ContadorNoLeidos escuchaContador;
     private boolean ordenSinIndice = false;
     private boolean mapaEncuadrado = false;
     private final Handler manejador = new Handler(Looper.getMainLooper());
@@ -340,13 +342,19 @@ public class MainActivity extends BaseActivity {
                 Avatar.mostrar(cabecera.findViewById(R.id.fotoMenu), cabecera.findViewById(R.id.inicialesMenu), u.fotoVisible(), u.nombre);
         });
         ConsultaEventos ultimos = ConsultaEventos.todas();
-        ultimos.limite = 5;
+        ultimos.limite = 15;   // margen: los avisos de obstáculo se descartan al leerlos
+        // El cartel de estado se basa en el contador REAL de avisos sin leer (no en los 5 últimos)
+        // y desaparece en cuanto se marcan como leídos.
+        escuchaContador = new ContadorNoLeidos().iniciar(n -> {
+            pintarEstadoGeneral(n);
+            pintarAndadores();   // repinta los anillos: el rojo depende de lo que quede sin leer
+        });
         escuchaAvisos = new EscuchaEventos(ultimos, new EscuchaEventos.Receptor() {
             @Override
             public void alRecibir(List<Evento> eventos, boolean filtradoEnMovil) {
-                adaptadorAvisos.mostrar(MainActivity.this, eventos);
-                textoSinAvisos.setVisibility(eventos.isEmpty() ? View.VISIBLE : View.GONE);
-                pintarEstadoGeneral(eventos);
+                List<Evento> cinco = eventos.size() > 5 ? new ArrayList<>(eventos.subList(0, 5)) : eventos;
+                adaptadorAvisos.mostrar(MainActivity.this, cinco);
+                textoSinAvisos.setVisibility(cinco.isEmpty() ? View.VISIBLE : View.GONE);
             }
 
             @Override
@@ -380,6 +388,8 @@ public class MainActivity extends BaseActivity {
         if (escuchaAndadores != null) escuchaAndadores.remove();
         if (escuchaUsuario != null) escuchaUsuario.remove();
         if (escuchaAvisos != null) escuchaAvisos.detener();
+        if (escuchaContador != null) escuchaContador.detener();
+        escuchaContador = null;
         if (mqttRetenido) MqttGestor.get(this).soltar();
         mqttRetenido = false;
         try {
@@ -432,13 +442,9 @@ public class MainActivity extends BaseActivity {
         pintarMapa(visibles);
     }
 
-    private void pintarEstadoGeneral(List<Evento> recientes) {
-        int sinLeer = 0;
-        for (Evento e : recientes) if (!e.leido) sinLeer++;
-        boolean alerta = false;
-        for (Andador a : andadores) if (a.alertaReciente()) alerta = true;
-        if (sinLeer > 0 || alerta) {
-            textoEstado.setText(sinLeer > 0 ? getString(R.string.avisos_sin_leer_titulo, sinLeer) : getString(R.string.hay_alertas));
+    private void pintarEstadoGeneral(int sinLeer) {
+        if (sinLeer > 0) {
+            textoEstado.setText(getString(R.string.avisos_sin_leer_titulo, sinLeer));
             textoEstado.setCompoundDrawablesRelativeWithIntrinsicBounds(R.drawable.ic_aviso, 0, 0, 0);
             textoEstado.getCompoundDrawablesRelative()[0].setTint(ContextCompat.getColor(this, R.color.leve_acento));
         } else {
